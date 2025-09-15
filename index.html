@@ -1,0 +1,4718 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hunca Kozmetik Ürün Detay Sistemi Eylül 2025</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap');
+        
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        
+        :root {
+            --primary-color: #3b82f6;
+            --primary-hover: #2563eb;
+            --secondary-color: #6b7280;
+            --success-color: #10b981;
+            --error-color: #ef4444;
+            --background: #f9fafb;
+            --card-bg: #ffffff;
+            --text-primary: #111827;
+            --text-secondary: #6b7280;
+            --border-color: #e5e7eb;
+            --border-radius: 12px;
+            --shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            --category-bg: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --category-text: #ffffff;
+            --calc-bg: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+        }
+        
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: var(--background);
+            color: var(--text-primary);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem 1rem;
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 3rem;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 2rem;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow-lg);
+        }
+        
+        .header h1 {
+            font-size: 2.5rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+        
+        .header p {
+            font-size: 1.2rem;
+            font-weight: 300;
+            margin-top: 1rem;
+            background: rgba(255, 255, 255, 0.2);
+            padding: 0.5rem 1rem;
+            border-radius: 30px;
+            display: inline-block;
+            backdrop-filter: blur(10px);
+        }
+        
+        .main-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+        
+        @media (max-width: 1024px) {
+            .main-content {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        .card {
+            background: var(--card-bg);
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border-color);
+            transition: all 0.2s ease;
+            margin-bottom: 2rem;
+        }
+        
+        .card:hover {
+            box-shadow: var(--shadow-lg);
+        }
+        
+        .search-section, .calculation-section {
+            padding: 2rem;
+        }
+        
+        .section-title {
+            font-size: 1.25rem;
+            font-weight: 500;
+            color: var(--text-primary);
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .calculation-section .section-title {
+            color: #0c6b7c;
+        }
+        
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .form-group label {
+            font-size: 0.875rem;
+            font-weight: 500;
+            color: var(--text-primary);
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .input {
+            padding: 0.75rem;
+            border: 2px solid var(--border-color);
+            border-radius: 8px;
+            font-size: 1rem;
+            font-family: inherit;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+            background: var(--card-bg);
+        }
+        
+        .input:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+        }
+        
+        .input::placeholder {
+            color: var(--text-secondary);
+        }
+        
+        .button-group {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 1.5rem;
+        }
+        
+        .btn {
+            padding: 0.75rem 2rem;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 500;
+            font-family: inherit;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            min-width: 140px;
+            justify-content: center;
+        }
+        
+        .btn-primary {
+            background-color: var(--primary-color);
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background-color: var(--primary-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 6px -1px rgba(59, 130, 246, 0.3);
+        }
+        
+        .btn-secondary {
+            background-color: transparent;
+            color: var(--text-secondary);
+            border: 2px solid var(--border-color);
+        }
+        
+        .btn-secondary:hover {
+            background-color: var(--background);
+            border-color: var(--text-secondary);
+            transform: translateY(-2px);
+        }
+        
+        .btn-calculate {
+            background: var(--calc-bg);
+            color: white;
+        }
+        
+        .btn-calculate:hover {
+            background: linear-gradient(135deg, #3a9cfc 0%, #00d9e9 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 6px -1px rgba(0, 242, 254, 0.3);
+        }
+        
+        .message {
+            padding: 1rem;
+            border-radius: 8px;
+            margin: 1rem 0;
+            display: none;
+            font-weight: 500;
+            text-align: center;
+        }
+        
+        .message-error {
+            background-color: #fef2f2;
+            color: var(--error-color);
+            border: 1px solid #fecaca;
+        }
+        
+        .message-info {
+            background-color: #f0f9ff;
+            color: var(--primary-color);
+            border: 1px solid #bae6fd;
+        }
+        
+        .message-success {
+            background-color: #ecfdf5;
+            color: var(--success-color);
+            border: 1px solid #a7f3d0;
+        }
+        
+        .instructions {
+            background-color: #f8fafc;
+            border: 1px solid var(--border-color);
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin-top: 1.5rem;
+        }
+        
+        .instructions h3 {
+            font-size: 1rem;
+            font-weight: 500;
+            margin-bottom: 0.75rem;
+            color: var(--text-primary);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .instructions ul {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .instructions li {
+            font-size: 0.875rem;
+            color: var(--text-secondary);
+            margin-bottom: 0.5rem;
+            padding-left: 1rem;
+            position: relative;
+        }
+        
+        .instructions li::before {
+            content: "•";
+            color: var(--primary-color);
+            position: absolute;
+            left: 0;
+        }
+        
+        .product-details {
+            padding: 2rem;
+            margin-top: 2rem;
+            display: none;
+        }
+        
+        .calculation-results {
+            padding: 1.5rem;
+            background: #f8fafc;
+            border-radius: 8px;
+            margin-top: 1.5rem;
+            display: none;
+        }
+        
+        .calculation-results h3 {
+            font-size: 1.1rem;
+            margin-bottom: 1rem;
+            color: #0c6b7c;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .results-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+        }
+        
+        .result-item {
+            background: white;
+            padding: 1rem;
+            border-radius: 8px;
+            border-left: 4px solid #00f2fe;
+        }
+        
+        .result-label {
+            font-size: 0.75rem;
+            font-weight: 500;
+            color: var(--text-secondary);
+            margin-bottom: 0.25rem;
+        }
+        
+        .result-value {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #0c6b7c;
+        }
+        
+        .product-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--success-color);
+            margin-bottom: 2rem;
+            text-align: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+        
+        .category-section {
+            margin-bottom: 1rem;
+        }
+        
+        .category-header {
+            background: var(--category-bg);
+            color: var(--category-text);
+            padding: 1rem 1.5rem;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-bottom: 0.5rem;
+        }
+        
+        .category-header:hover {
+            opacity: 0.9;
+        }
+        
+        .category-header i.chevron {
+            margin-left: auto;
+            transition: transform 0.3s ease;
+        }
+        
+        .category-header.active i.chevron {
+            transform: rotate(180deg);
+        }
+        
+        .category-content {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 0 0 8px 8px;
+            padding: 1.5rem;
+            display: none;
+            animation: fadeIn 0.3s ease-out;
+        }
+        
+        .category-content.active {
+            display: block;
+        }
+        
+        .details-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1rem;
+        }
+        
+        .detail-item {
+            background: var(--background);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 1rem;
+            transition: all 0.2s ease;
+        }
+        
+        .detail-item:hover {
+            border-color: var(--primary-color);
+            background: var(--card-bg);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow);
+        }
+        
+        .detail-label {
+            font-size: 0.75rem;
+            font-weight: 500;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 0.25rem;
+        }
+        
+        .detail-value {
+            font-size: 0.95rem;
+            font-weight: 500;
+            color: var(--text-primary);
+            word-break: break-word;
+        }
+        
+        .example-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: #e0f2fe;
+            color: var(--primary-color);
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.875rem;
+            margin: 0.5rem 0.5rem 0.5rem 0;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        
+        .example-badge:hover {
+            background: #bae6fd;
+            transform: translateY(-1px);
+        }
+        
+        .loading {
+            display: none;
+            text-align: center;
+            padding: 1rem;
+            color: var(--primary-color);
+        }
+        
+        .loading i {
+            animation: spin 1s linear infinite;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        .copy-btn {
+            background: transparent;
+            border: none;
+            color: var(--primary-color);
+            cursor: pointer;
+            font-size: 0.875rem;
+            margin-left: 0.5rem;
+            opacity: 0.7;
+            transition: opacity 0.2s;
+        }
+        
+        .copy-btn:hover {
+            opacity: 1;
+        }
+        
+        .search-history {
+            margin-top: 1.5rem;
+            padding: 1rem;
+            border-top: 1px solid var(--border-color);
+        }
+        
+        .search-history h3 {
+            font-size: 1rem;
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .history-items {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+        
+        .history-item {
+            background: #f1f5f9;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.875rem;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        
+        .history-item:hover {
+            background: #e2e8f0;
+        }
+        
+        .product-info-header {
+            background: #f1f5f9;
+            padding: 1rem;
+            border-radius: 8px;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        
+        .product-name {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .container {
+                padding: 1rem;
+            }
+            
+            .header h1 {
+                font-size: 2rem;
+            }
+            
+            .search-section, .calculation-section, .product-details {
+                padding: 1.5rem;
+            }
+            
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .button-group {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            
+            .btn {
+                min-width: auto;
+            }
+            
+            .details-grid, .results-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .category-content {
+                padding: 1rem;
+            }
+            
+            .product-info-header {
+                flex-direction: column;
+                gap: 1rem;
+                text-align: center;
+            }
+        }
+        
+        /* Smooth animations */
+        .product-details, .calculation-results {
+            animation: fadeIn 0.3s ease-out;
+        }
+        
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .footer {
+            text-align: center;
+            margin-top: 3rem;
+            padding: 1.5rem;
+            color: var(--text-secondary);
+            font-size: 0.875rem;
+            border-top: 1px solid var(--border-color);
+        }
+        
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 1rem;
+            border-radius: 8px;
+            background: var(--success-color);
+            color: white;
+            box-shadow: var(--shadow-lg);
+            transform: translateX(100%);
+            opacity: 0;
+            transition: all 0.3s ease;
+            z-index: 1000;
+        }
+        
+        .notification.show {
+            transform: translateX(0);
+            opacity: 1;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <h1>Hunca Kozmetik Ürün Detay Sistemi | Eylül 2025</h1>
+            <p>Veriler güncel olmayabilir. Deneme amacıyla geliştirilmiştir.</p>
+        </div>
+        
+        <!-- Main Content - Arama ve Hesaplama -->
+        <div class="main-content">
+            <!-- Arama Bölümü -->
+            <div class="search-section card">
+                <div class="section-title">
+                    <i class="fas fa-search"></i> Ürün Arama
+                </div>
+                
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="barkod"><i class="fas fa-barcode"></i> Barkod Numarası</label>
+                        <input type="text" id="barkod" class="input" placeholder="Barkod numarasını girin">
+                        <div style="margin-top: 0.5rem;">
+                            <span class="example-badge" onclick="document.getElementById('barkod').value='8684254001369'">
+                                <i class="fas fa-clipboard"></i> Örnek: 8684254001369
+                            </span>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="sapCode"><i class="fas fa-code"></i> SAP Kodu</label>
+                        <input type="text" id="sapCode" class="input" placeholder="SAP kodunu girin">
+                        <div style="margin-top: 0.5rem;">
+                            <span class="example-badge" onclick="document.getElementById('sapCode').value='900004267'">
+                                <i class="fas fa-clipboard"></i> Örnek: 900004267
+                            </span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="button-group">
+                    <button id="searchButton" class="btn btn-primary">
+                        <i class="fas fa-rocket"></i> Ürünü Getir
+                    </button>
+                    <button id="clearButton" class="btn btn-secondary">
+                        <i class="fas fa-broom"></i> Temizle
+                    </button>
+                </div>
+                
+                <div class="loading" id="loadingIndicator">
+                    <i class="fas fa-spinner"></i> Ürün bilgileri yükleniyor...
+                </div>
+                
+                <!-- Messages -->
+                <div id="errorMessage" class="message message-error">
+                    <i class="fas fa-exclamation-circle"></i> Ürün bulunamadı. Lütfen geçerli bir Barkod veya SAP kodu girin.
+                </div>
+                
+                <div id="noProduct" class="message message-info">
+                    <i class="fas fa-info-circle"></i> Lütfen bir Barkod veya SAP kodu girip "Ürünü Getir" butonuna tıklayın.
+                </div>
+            </div>
+            
+            <!-- Hesaplama Bölümü -->
+            <div class="calculation-section card">
+                <div class="section-title">
+                    <i class="fas fa-calculator"></i> Ürün Hesaplama
+                </div>
+                
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="calcSapCode"><i class="fas fa-code"></i> SAP Kodu</label>
+                        <input type="text" id="calcSapCode" class="input" placeholder="SAP kodunu girin">
+                    </div>
+                    <div class="form-group">
+                        <label for="calcBarkod"><i class="fas fa-barcode"></i> Barkod Numarası</label>
+                        <input type="text" id="calcBarkod" class="input" placeholder="Barkod numarasını girin">
+                    </div>
+                    <div class="form-group">
+                        <label for="productQuantity"><i class="fas fa-boxes"></i> Ürün Adedi</label>
+                        <input type="number" id="productQuantity" class="input" placeholder="Kaç adet ürün?" min="1" value="1">
+                    </div>
+                </div>
+                
+                <div class="button-group">
+                    <button id="calculateButton" class="btn btn-calculate">
+                        <i class="fas fa-calculator"></i> Hesapla
+                    </button>
+                    <button id="clearCalcButton" class="btn btn-secondary">
+                        <i class="fas fa-broom"></i> Temizle
+                    </button>
+                </div>
+                
+                <div class="loading" id="calcLoadingIndicator">
+                    <i class="fas fa-spinner"></i> Hesaplanıyor...
+                </div>
+                
+                <!-- Hesaplama Mesajları -->
+                <div id="calcErrorMessage" class="message message-error">
+                    <i class="fas fa-exclamation-circle"></i> Ürün bulunamadı. Lütfen geçerli bir Barkod veya SAP kodu girin.
+                </div>
+                
+                <div id="noCalcProduct" class="message message-info">
+                    <i class="fas fa-info-circle"></i> Lütfen bir Barkod veya SAP kodu girip "Hesapla" butonuna tıklayın.
+                </div>
+                
+                <!-- Hesaplama Sonuçları -->
+                <div id="calculationResults" class="calculation-results">
+                    <h3><i class="fas fa-chart-pie"></i> Hesaplama Sonuçları</h3>
+                    
+                    <div class="product-info-header">
+                        <div class="product-name" id="calcProductName">-</div>
+                    </div>
+                    
+                    <div class="results-grid">
+                        <div class="result-item">
+                            <div class="result-label">Toplam Koli Sayısı</div>
+                            <div class="result-value" id="totalBoxes">0</div>
+                        </div>
+                        <div class="result-item">
+                            <div class="result-label">Tam Koli + Ekstra Adet</div>
+                            <div class="result-value" id="boxesAndExtra">0 koli + 0 adet</div>
+                        </div>
+                        <div class="result-item">
+                            <div class="result-label">Toplam Palet Sayısı</div>
+                            <div class="result-value" id="totalPallets">0</div>
+                        </div>
+                        <div class="result-item">
+                            <div class="result-label">Tam Palet + Ekstra Koli</div>
+                            <div class="result-value" id="palletsAndExtra">0 palet + 0 koli</div>
+                        </div>
+                        <div class="result-item">
+                            <div class="result-label">Toplam Net Ağırlık (KG)</div>
+                            <div class="result-value" id="totalNetWeight">0 KG</div>
+                        </div>
+                        <div class="result-item">
+                            <div class="result-label">Toplam Brüt Ağırlık (KG)</div>
+                            <div class="result-value" id="totalGrossWeight">0 KG</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Product Details -->
+        <div id="productDetails" class="product-details card">
+            <div class="product-title">
+                <i class="fas fa-box-open"></i> Ürün Detayları
+            </div>
+            
+            <div class="product-info-header">
+                <div class="product-name" id="productName">-</div>
+            </div>
+            
+            <div class="categories-container">
+                <!-- Ürün Bilgisi Kategorisi -->
+                <div class="category-section">
+                    <div class="category-header" onclick="toggleCategory('productInfo')">
+                        <i class="fas fa-tag"></i> Ürün Detay Bilgisi
+                        <i class="fas fa-chevron-down chevron"></i>
+                    </div>
+                    <div class="category-content" id="productInfoContent">
+                        <div class="details-grid">
+                            <div class="detail-item">
+                                <div class="detail-label">Barkod</div>
+                                <div class="detail-value" id="barkodValue">-</div>
+                            </div>
+                            <div class="detail-item">
+                                <div class="detail-label">SAP Kodu</div>
+                                <div class="detail-value" id="sapValue">-</div>
+                            </div>
+                            <div class="detail-item">
+                                <div class="detail-label">Marka</div>
+                                <div class="detail-value" id="marka">-</div>
+                            </div>
+                            <div class="detail-item">
+                                <div class="detail-label">Kategori</div>
+                                <div class="detail-value" id="kategori">-</div>
+                            </div>
+                            <div class="detail-item">
+                                <div class="detail-label">Ürün Sistem Adı</div>
+                                <div class="detail-value" id="urunSistemAdi">-</div>
+                            </div>
+                            <div class="detail-item">
+                                <div class="detail-label">Ürün Satış Adı</div>
+                                <div class="detail-value" id="urunSatisAdi">-</div>
+                            </div>
+                            <div class="detail-item">
+                                <div class="detail-label">Varyant</div>
+                                <div class="detail-value" id="varyant">-</div>
+                            </div>
+                            <div class="detail-item">
+                                <div class="detail-label">Cinsiyet</div>
+                                <div class="detail-value" id="cinsiyet">-</div>
+                            </div>
+                            <div class="detail-item">
+                                <div class="detail-label">Gramaj Bilgisi</div>
+                                <div class="detail-value" id="gramaj">-</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Ürün Teknik Bilgi Kısmı -->
+                <div class="category-section">
+                    <div class="category-header" onclick="toggleCategory('techInfo')">
+                        <i class="fas fa-cogs"></i> Ürün Teknik Bilgisi
+                        <i class="fas fa-chevron-down chevron"></i>
+                    </div>
+                    <div class="category-content" id="techInfoContent">
+                        <div class="details-grid">
+                            <div class="detail-item">
+                                <div class="detail-label">Ürün Boy (cm)</div>
+                                <div class="detail-value" id="urunBoy">-</div>
+                            </div>
+                            <div class="detail-item">
+                                <div class="detail-label">Ürün En (cm)</div>
+                                <div class="detail-value" id="urunEn">-</div>
+                            </div>
+                            <div class="detail-item">
+                                <div class="detail-label">Ürün Yükseklik (cm)</div>
+                                <div class="detail-value" id="urunYukseklik">-</div>
+                            </div>
+                            <div class="detail-item">
+                                <div class="detail-label">Adet Net KG</div>
+                                <div class="detail-value" id="adetNetKg">-</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Koli Bilgisi -->
+                <div class="category-section">
+                    <div class="category-header" onclick="toggleCategory('boxInfo')">
+                        <i class="fas fa-box"></i> Koli Bilgisi
+                        <i class="fas fa-chevron-down chevron"></i>
+                    </div>
+                    <div class="category-content" id="boxInfoContent">
+                        <div class="details-grid">
+                            <div class="detail-item">
+                                <div class="detail-label">Koli Brüt KG</div>
+                                <div class="detail-value" id="koliBrutKg">-</div>
+                            </div>
+                            <div class="detail-item">
+                                <div class="detail-label">Koli Boy (cm)</div>
+                                <div class="detail-value" id="koliBoy">-</div>
+                            </div>
+                            <div class="detail-item">
+                                <div class="detail-label">Koli En (cm)</div>
+                                <div class="detail-value" id="koliEn">-</div>
+                            </div>
+                            <div class="detail-item">
+                                <div class="detail-label">Koli Yükseklik (cm)</div>
+                                <div class="detail-value" id="koliYukseklik">-</div>
+                            </div>
+                            <div class="detail-item">
+                                <div class="detail-label">Koli İçi Adet</div>
+                                <div class="detail-value" id="koliIciAdet">-</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Palet Bilgisi -->
+                <div class="category-section">
+                    <div class="category-header" onclick="toggleCategory('palletInfo')">
+                        <i class="fas fa-pallet"></i> Palet Bilgisi
+                        <i class="fas fa-chevron-down chevron"></i>
+                    </div>
+                    <div class="category-content" id="palletInfoContent">
+                        <div class="details-grid">
+                            <div class="detail-item">
+                                <div class="detail-label">Palet/Yük. (Koli)</div>
+                                <div class="detail-value" id="paletYuk">-</div>
+                            </div>
+                            <div class="detail-item">
+                                <div class="detail-label">Palet/Sıra (Koli)</div>
+                                <div class="detail-value" id="paletSira">-</div>
+                            </div>
+                            <div class="detail-item">
+                                <div class="detail-label">Palet Toplam Koli Adet</div>
+                                <div class="detail-value" id="paletToplam">-</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Depo Bilgisi -->
+                <div class="category-section">
+                    <div class="category-header" onclick="toggleCategory('storageInfo')">
+                        <i class="fas fa-warehouse"></i> Depo Bilgisi
+                        <i class="fas fa-chevron-down chevron"></i>
+                    </div>
+                    <div class="category-content" id="storageInfoContent">
+                        <div class="details-grid">
+                            <div class="detail-item">
+                                <div class="detail-label">Raf Ömrü</div>
+                                <div class="detail-value" id="rafOmru">-</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="footer">
+            <p>Hunca Kozmetik Ürün Detay Sistemi © Eylül 2025 | By Gürkan Kuşcu</p>
+        </div>
+    </div>
+
+    <script>
+        // Ürün verileri
+        const urunler = [
+            {          
+  
+        "barkod": "8684254001376",
+        "sap": "900004266",
+        "mensei": "Türkiye",
+        "marka": "JAGLER",
+        "kategori": "KOFRE",
+        "varyant": "Storm",
+        "urunSistemAdi": "JAGLER STORM KOFRE (M) EDT90+DE0150",
+        "gramaj": "90 ml + 150 ml",
+        "cinsiyet": "Erkek ",
+        "urunSatisAdi": "Jagler Storm Erkek Parfüm Seti ( Edt 90 ml  & Deodorant 150 mlt )",
+        "koliIciAdet": "12",
+        "urunBoy": "15,5",
+        "urunEn": "6,1",
+        "urunYukseklik": "21,8",
+        "koliBrutKg": "6,02",
+        "adetNetKg": "0,47",
+        "koliBoy": "39",
+        "koliEn": "33",
+        "koliYukseklik": "23,5",
+        "paletSira": "6",
+        "paletYuk": "6",
+        "paletToplam": "36",
+        "rafOmru": "BOŞ"
+    },
+    {
+        "barkod": "8684254001383",
+        "sap": "900004274",
+        "mensei": "Türkiye",
+        "marka": "JAGLER",
+        "kategori": "KOFRE",
+        "varyant": "Black Magic",
+        "urunSistemAdi": "JAGLER BLACK MAGIC KOFRE (M) EDT90+DE0151",
+        "gramaj": "90 ml + 150 ml",
+        "cinsiyet": "Erkek ",
+        "urunSatisAdi": "Jagler Black Magic Erkek Parfüm Seti ( Edt 90 ml  & Deodorant 150 ml )",
+        "koliIciAdet": "12",
+        "urunBoy": "15,5",
+        "urunEn": "6,1",
+        "urunYukseklik": "21,8",
+        "koliBrutKg": "4,965",
+        "adetNetKg": "0,39",
+        "koliBoy": "39",
+        "koliEn": "33",
+        "koliYukseklik": "20",
+        "paletSira": "16",
+        "paletYuk": "7",
+        "paletToplam": "112",
+        "rafOmru": "BOŞ"
+    },
+    {
+        "barkod": "8684254001482",
+        "sap": "402000621",
+        "mensei": "Türkiye",
+        "marka": "JAGLER",
+        "kategori": "DEO",
+        "varyant": "Klasik",
+        "urunSistemAdi": "JAGLER CLASSIC DEO (W) 150ML ",
+        "gramaj": "150 ml",
+        "cinsiyet": "Kadın",
+        "urunSatisAdi": "Jagler Classic Kadın Deodorant 150 ml",
+        "koliIciAdet": "24",
+        "urunBoy": "4,491",
+        "urunEn": "4,491",
+        "urunYukseklik": "17,6",
+        "koliBrutKg": "3,17",
+        "adetNetKg": "0,1275",
+        "koliBoy": "27,4",
+        "koliEn": "18,8",
+        "koliYukseklik": "23,5",
+        "paletSira": "6",
+        "paletYuk": "6",
+        "paletToplam": "36",
+        "rafOmru": "BOŞ"
+    },
+    {
+        "barkod": "8684254001628",
+        "sap": "900004285",
+        "mensei": "Türkiye",
+        "marka": "JAGLER",
+        "kategori": "KOFRE",
+        "varyant": "Klasik",
+        "urunSistemAdi": "JAGLER CLASSIC DEO (W) EDT60+DE0150",
+        "gramaj": "60 ml + 150 ml",
+        "cinsiyet": "Kadın",
+        "urunSatisAdi": "Jagler Classic Kadın Parfüm Seti ( Edt 60 ml  & Deodorant 150 ml )",
+        "koliIciAdet": "12",
+        "urunBoy": "15,5",
+        "urunEn": "6,2",
+        "urunYukseklik": "21,8",
+        "koliBrutKg": "4,67",
+        "adetNetKg": "0,37",
+        "koliBoy": "39",
+        "koliEn": "33",
+        "koliYukseklik": "12",
+        "paletSira": "18",
+        "paletYuk": "10",
+        "paletToplam": "180",
+        "rafOmru": "BOŞ"
+    },
+    {
+        "barkod": "8684254001581",
+        "sap": "402700257",
+        "mensei": "Türkiye",
+        "marka": "JAGLER",
+        "kategori": "ROLL ON",
+        "varyant": "Klasik",
+        "urunSistemAdi": "JAGLER CLASSIC DEO (W) ROLLON",
+        "gramaj": "50 ml",
+        "cinsiyet": "Kadın",
+        "urunSatisAdi": "Jagler Classic Kadın Roll On 50 ml",
+        "koliIciAdet": "24",
+        "urunBoy": "4",
+        "urunEn": "4",
+        "urunYukseklik": "10,4",
+        "koliBrutKg": "2,09",
+        "adetNetKg": "0,085",
+        "koliBoy": "25",
+        "koliEn": "17,5",
+        "koliYukseklik": "13",
+        "paletSira": "13",
+        "paletYuk": "12",
+        "paletToplam": "156",
+        "rafOmru": "BOŞ"
+    },
+    {
+        "barkod": "8684254001604",
+        "sap": "400500367",
+        "mensei": "Türkiye",
+        "marka": "JAGLER",
+        "kategori": "EDT",
+        "varyant": "Klasik",
+        "urunSistemAdi": "JAGLER CLASSIC EDT (W) 60ML",
+        "gramaj": "60 ml",
+        "cinsiyet": "Kadın",
+        "urunSatisAdi": "Jagler Classic Kadın Edt Parfüm 60 ml",
+        "koliIciAdet": "12",
+        "urunBoy": "9",
+        "urunEn": "6,5",
+        "urunYukseklik": "11,6",
+        "koliBrutKg": "2,55",
+        "adetNetKg": "0,2",
+        "koliBoy": "28",
+        "koliEn": "27",
+        "koliYukseklik": "15,5",
+        "paletSira": "16",
+        "paletYuk": "9",
+        "paletToplam": "144",
+        "rafOmru": ""
+    },
+    {
+        "barkod": "8684254001215",
+        "sap": "400000238",
+        "mensei": "Türkiye",
+        "marka": "JAGLER",
+        "kategori": "EDT",
+        "varyant": "Klasik",
+        "urunSistemAdi": "JAGLER CLASSIC EDT (M) 90 ML R24#",
+        "gramaj": "90 ml",
+        "cinsiyet": "Erkek ",
+        "urunSatisAdi": "Jagler Classic Erkek Edt Parfüm 90 ml",
+        "koliIciAdet": "12",
+        "urunBoy": "9,2",
+        "urunEn": "4,1",
+        "urunYukseklik": "14,18",
+        "koliBrutKg": "3,795",
+        "adetNetKg": "0,305",
+        "koliBoy": "28",
+        "koliEn": "19,4",
+        "koliYukseklik": "15,5",
+        "paletSira": "16",
+        "paletYuk": "9",
+        "paletToplam": "144",
+        "rafOmru": ""
+    },
+    {
+        "barkod": "8684254001239",
+        "sap": "400000237",
+        "mensei": "Türkiye",
+        "marka": "JAGLER",
+        "kategori": "EDT",
+        "varyant": "Sport",
+        "urunSistemAdi": "JAGLER SPORT EDT (M) 90 ML R24#",
+        "gramaj": "90 ml",
+        "cinsiyet": "Erkek ",
+        "urunSatisAdi": "Jagler Sport Erkek Edt Parfüm 90 ml",
+        "koliIciAdet": "12",
+        "urunBoy": "9,2",
+        "urunEn": "4,1",
+        "urunYukseklik": "14,18",
+        "koliBrutKg": "3,795",
+        "adetNetKg": "0,305",
+        "koliBoy": "28",
+        "koliEn": "19,4",
+        "koliYukseklik": "15,5",
+        "paletSira": "16",
+        "paletYuk": "9",
+        "paletToplam": "144",
+        "rafOmru": ""
+    },
+    {
+        "barkod": "8684254001246",
+        "sap": "400000239",
+        "mensei": "Türkiye",
+        "marka": "JAGLER",
+        "kategori": "EDT",
+        "varyant": "Storm",
+        "urunSistemAdi": "JAGLER STORM EDT (M) 90 ML R24#",
+        "gramaj": "90 ml",
+        "cinsiyet": "Erkek ",
+        "urunSatisAdi": "Jagler Storm Erkek Edt Parfüm 90 ml",
+        "koliIciAdet": "12",
+        "urunBoy": "9,2",
+        "urunEn": "4,1",
+        "urunYukseklik": "14,18",
+        "koliBrutKg": "3,795",
+        "adetNetKg": "0,305",
+        "koliBoy": "28",
+        "koliEn": "19,4",
+        "koliYukseklik": "15,5",
+        "paletSira": "16",
+        "paletYuk": "9",
+        "paletToplam": "144",
+        "rafOmru": ""
+    },
+    {
+        "barkod": "8684254001253",
+        "sap": "400000240",
+        "mensei": "Türkiye",
+        "marka": "JAGLER",
+        "kategori": "EDT",
+        "varyant": "Black",
+        "urunSistemAdi": "JAGLER BLACK EDT (M) 90 ML R24#",
+        "gramaj": "90 ml",
+        "cinsiyet": "Erkek ",
+        "urunSatisAdi": "Jagler Black Erkek Edt Parfüm 90 ml",
+        "koliIciAdet": "12",
+        "urunBoy": "9,2",
+        "urunEn": "4,1",
+        "urunYukseklik": "14,18",
+        "koliBrutKg": "3,795",
+        "adetNetKg": "0,305",
+        "koliBoy": "28",
+        "koliEn": "19,4",
+        "koliYukseklik": "15,5",
+        "paletSira": "16",
+        "paletYuk": "9",
+        "paletToplam": "144",
+        "rafOmru": ""
+    },
+    {
+        "barkod": "8684254000898",
+        "sap": "400000234",
+        "mensei": "Türkiye",
+        "marka": "JAGLER",
+        "kategori": "EDT",
+        "varyant": "Hero",
+        "urunSistemAdi": "JAGLER HERO EDT (M) 90 ML #",
+        "gramaj": "90 ml",
+        "cinsiyet": "Erkek ",
+        "urunSatisAdi": "Jagler Hero Erkek Edt Parfüm 90 ml",
+        "koliIciAdet": "12",
+        "urunBoy": "9,2",
+        "urunEn": "4,1",
+        "urunYukseklik": "14,18",
+        "koliBrutKg": "3,795",
+        "adetNetKg": "0,305",
+        "koliBoy": "28",
+        "koliEn": "19,4",
+        "koliYukseklik": "15,5",
+        "paletSira": "16",
+        "paletYuk": "9",
+        "paletToplam": "144",
+        "rafOmru": ""
+    },
+    {
+        "barkod": "8684254000881",
+        "sap": "400000235",
+        "mensei": "Türkiye",
+        "marka": "JAGLER",
+        "kategori": "EDT",
+        "varyant": "Energy",
+        "urunSistemAdi": "JAGLER ENERGY EDT (M) 90 ML #",
+        "gramaj": "90 ml",
+        "cinsiyet": "Erkek ",
+        "urunSatisAdi": "Jagler Energy Erkek Edt Parfüm 90 ml",
+        "koliIciAdet": "12",
+        "urunBoy": "9,2",
+        "urunEn": "4,1",
+        "urunYukseklik": "14,18",
+        "koliBrutKg": "3,795",
+        "adetNetKg": "0,305",
+        "koliBoy": "28",
+        "koliEn": "19,4",
+        "koliYukseklik": "15,5",
+        "paletSira": "16",
+        "paletYuk": "9",
+        "paletToplam": "144",
+        "rafOmru": ""
+    },
+    {
+        "barkod": "8684254000935",
+        "sap": "400000236",
+        "mensei": "Türkiye",
+        "marka": "JAGLER",
+        "kategori": "EDT",
+        "varyant": "Extreme",
+        "urunSistemAdi": "JAGLER EXTREME EDT (M) 90 ML #",
+        "gramaj": "90 ml",
+        "cinsiyet": "Erkek ",
+        "urunSatisAdi": "Jagler Extreme Erkek Edt Parfüm 90 ml",
+        "koliIciAdet": "12",
+        "urunBoy": "9,2",
+        "urunEn": "4,1",
+        "urunYukseklik": "14,18",
+        "koliBrutKg": "3,795",
+        "adetNetKg": "0,305",
+        "koliBoy": "28",
+        "koliEn": "19,4",
+        "koliYukseklik": "14",
+        "paletSira": "16",
+        "paletYuk": "10",
+        "paletToplam": "160",
+        "rafOmru": ""
+    },
+    {
+        "barkod": "8684254000522",
+        "sap": "400000232",
+        "mensei": "Türkiye",
+        "marka": "JAGLER IQ",
+        "kategori": "EDP",
+        "varyant": "IQ",
+        "urunSistemAdi": "JAGLER IQ EDP (M) 50 ML #",
+        "gramaj": "50 ml",
+        "cinsiyet": "Erkek ",
+        "urunSatisAdi": "Jagler IQ Erkek Edp Parfüm 50 ml",
+        "koliIciAdet": "12",
+        "urunBoy": "9,2",
+        "urunEn": "4,1",
+        "urunYukseklik": "11,7",
+        "koliBrutKg": "2,93",
+        "adetNetKg": "0,245",
+        "koliBoy": "28",
+        "koliEn": "19",
+        "koliYukseklik": "0",
+        "paletSira": "0",
+        "paletYuk": "0",
+        "paletToplam": "0",
+        "rafOmru": ""
+    },
+    {
+        "barkod": "8684254000539",
+        "sap": "900004250",
+        "mensei": "Türkiye",
+        "marka": "JAGLER IQ",
+        "kategori": "KOFRE",
+        "varyant": "IQ",
+        "urunSistemAdi": "JAGLER IQ KUTU KOFRE (M) EDP50+DE0150 #",
+        "gramaj": "50 ml + 150 ml",
+        "cinsiyet": "Erkek ",
+        "urunSatisAdi": "Jagler IQ Erkek Parfüm Seti ( Edp 50 ml & Deodoratn 150 ml )",
+        "koliIciAdet": "0",
+        "urunBoy": "0",
+        "urunEn": "0",
+        "urunYukseklik": "0",
+        "koliBrutKg": "0",
+        "adetNetKg": "0",
+        "koliBoy": "0",
+        "koliEn": "0",
+        "koliYukseklik": "20",
+        "paletSira": "16",
+        "paletYuk": "7",
+        "paletToplam": "112",
+        "rafOmru": "BOŞ"
+    },
+    {
+        "barkod": "8684254000546",
+        "sap": "401500214",
+        "mensei": "Türkiye",
+        "marka": "JAGLER IQ",
+        "kategori": "DEO",
+        "varyant": "IQ",
+        "urunSistemAdi": "JAGLER IQ C DEO (M) 150ML #",
+        "gramaj": "150 ml",
+        "cinsiyet": "Erkek ",
+        "urunSatisAdi": "Jagler IQ Erkek Deodorant 150 ml",
+        "koliIciAdet": "24",
+        "urunBoy": "4,491",
+        "urunEn": "4,491",
+        "urunYukseklik": "17,6",
+        "koliBrutKg": "3,115",
+        "adetNetKg": "0,125",
+        "koliBoy": "27,4",
+        "koliEn": "18,8",
+        "koliYukseklik": "18,5",
+        "paletSira": "24",
+        "paletYuk": "8",
+        "paletToplam": "192",
+        "rafOmru": "BOŞ"
+    },
+    {
+        "barkod": "8684254001673",
+        "sap": "405500173",
+        "mensei": "Türkiye",
+        "marka": "JAGLER",
+        "kategori": "KOLONYA",
+        "varyant": "Klasik",
+        "urunSistemAdi": "JAGLER MINERAL SERIES AFTER SHAVE COLOGNE CLASSIC - 200 ML",
+        "gramaj": "200 ml",
+        "cinsiyet": "Erkek ",
+        "urunSatisAdi": "Jagler Mineral Serisi Classic Traş Sonrası Kolonya 200 ml",
+        "koliIciAdet": "12",
+        "urunBoy": "5,9",
+        "urunEn": "3,7",
+        "urunYukseklik": "16,7",
+        "koliBrutKg": "2,683",
+        "adetNetKg": "0,218",
+        "koliBoy": "19",
+        "koliEn": "17,4",
+        "koliYukseklik": "18,5",
+        "paletSira": "24",
+        "paletYuk": "8",
+        "paletToplam": "192",
+        "rafOmru": "BOŞ"
+    },
+    {
+        "barkod": "8684254001680",
+        "sap": "405500172",
+        "mensei": "Türkiye",
+        "marka": "JAGLER",
+        "kategori": "KOLONYA",
+        "varyant": "Extra Cool",
+        "urunSistemAdi": "JAGLER MINERAL SERIES AFTER SHAVE COLOGNE EXTRA COOL- 200 ML",
+        "gramaj": "200 ml",
+        "cinsiyet": "Erkek ",
+        "urunSatisAdi": "Jagler Mineral Serisi Extra Cool Traş Sonrası Kolonya 200 ml",
+        "koliIciAdet": "12",
+        "urunBoy": "5,9",
+        "urunEn": "3,7",
+        "urunYukseklik": "16,7",
+        "koliBrutKg": "2,683",
+        "adetNetKg": "0,218",
+        "koliBoy": "19",
+        "koliEn": "17,4",
+        "koliYukseklik": "18,5",
+        "paletSira": "24",
+        "paletYuk": "8",
+        "paletToplam": "192",
+        "rafOmru": "BOŞ"
+    },
+    {
+        "barkod": "8684254001697",
+        "sap": "405500171",
+        "mensei": "Türkiye",
+        "marka": "JAGLER",
+        "kategori": "KOLONYA",
+        "varyant": "Sport",
+        "urunSistemAdi": "JAGLER MINERAL SERIES AFTER SHAVE COLOGNE SPORT - 200 ML",
+        "gramaj": "200 ml",
+        "cinsiyet": "Erkek ",
+        "urunSatisAdi": "Jagler Mineral Serisi Sport Traş Sonrası Kolonya 200 ml",
+        "koliIciAdet": "12",
+        "urunBoy": "5,9",
+        "urunEn": "3,7",
+        "urunYukseklik": "16,7",
+        "koliBrutKg": "2,683",
+        "adetNetKg": "0,218",
+        "koliBoy": "19",
+        "koliEn": "17,4",
+        "koliYukseklik": "12,7",
+        "paletSira": "8",
+        "paletYuk": "10",
+        "paletToplam": "80",
+        "rafOmru": "BOŞ"
+    },
+    {
+        "barkod": "8684254001703",
+        "sap": "410801591",
+        "mensei": "Türkiye",
+        "marka": "JAGLER",
+        "kategori": "WAX",
+        "varyant": "Extra Shine Look",
+        "urunSistemAdi": "JAGLER MINERAL SERIES HAIR WAX PARLAK GÖRÜNÜM -EXTRA SHINE 150 ML",
+        "gramaj": "150 ml",
+        "cinsiyet": "Erkek ",
+        "urunSatisAdi": "Jagler Mineral Serisi Wax / Parlak Görünüm 150 ml",
+        "koliIciAdet": "30",
+        "urunBoy": "8,1",
+        "urunEn": "8,1",
+        "urunYukseklik": "5,5",
+        "koliBrutKg": "5,843",
+        "adetNetKg": "0,183",
+        "koliBoy": "38,8",
+        "koliEn": "29,7",
+        "koliYukseklik": "12,7",
+        "paletSira": "8",
+        "paletYuk": "10",
+        "paletToplam": "80",
+        "rafOmru": "BOŞ"
+    },
+    {
+        "barkod": "8684254001710",
+        "sap": "410801590",
+        "mensei": "Türkiye",
+        "marka": "JAGLER",
+        "kategori": "WAX",
+        "varyant": "Natural Look",
+        "urunSistemAdi": "JAGLER MINERAL SERIES HAIR WAX DOĞAL GÖRÜNÜM - NATURAL LOOK 150 ML",
+        "gramaj": "150 ml",
+        "cinsiyet": "Erkek ",
+        "urunSatisAdi": "Jagler Mineral Serisi Wax / Doğal Görünüm 150 ml",
+        "koliIciAdet": "30",
+        "urunBoy": "8,1",
+        "urunEn": "8,1",
+        "urunYukseklik": "5,5",
+        "koliBrutKg": "5,843",
+        "adetNetKg": "0,183",
+        "koliBoy": "38,8",
+        "koliEn": "29,7",
+        "koliYukseklik": "12,7",
+        "paletSira": "8",
+        "paletYuk": "10",
+        "paletToplam": "80",
+        "rafOmru": "BOŞ"
+    },
+    {
+        "barkod": "8684254001727",
+        "sap": "410801592",
+        "mensei": "Türkiye",
+        "marka": "JAGLER",
+        "kategori": "WAX",
+        "varyant": "Extra Strong Hold",
+        "urunSistemAdi": "JAGLER MINERAL SERIES HAIR WAX EKSTRA GÜÇLÜ TUTUŞ - EXTRA STRONG HOLD 150 ML",
+        "gramaj": "150 ml",
+        "cinsiyet": "Erkek ",
+        "urunSatisAdi": "Jagler Mineral Serisi Wax Ekstra / Güçlü Tutuş 150 ml",
+        "koliIciAdet": "30",
+        "urunBoy": "8,1",
+        "urunEn": "8,1",
+        "urunYukseklik": "5,5",
+        "koliBrutKg": "5,843",
+        "adetNetKg": "0,183",
+        "koliBoy": "38,8",
+        "koliEn": "29,7",
+        "koliYukseklik": "21,8",
+        "paletSira": "24",
+        "paletYuk": "6",
+        "paletToplam": "144",
+        "rafOmru": "BOŞ"
+    },
+    {
+        "barkod": "8684254001642",
+        "sap": "401600053",
+        "mensei": "Türkiye",
+        "marka": "JAGLER",
+        "kategori": "TIRAŞ KÖPÜĞÜ",
+        "varyant": "Klasik",
+        "urunSistemAdi": "JAGLER MINERAL SERIES TIRAŞ KÖPÜĞÜ MOISTURIZING CARE- 200 ML",
+        "gramaj": "200 ml",
+        "cinsiyet": "Erkek ",
+        "urunSatisAdi": "Jagler Mineral Serisi Traş Köpüğü / Nemlendirici Bakım 150 ml",
+        "koliIciAdet": "12",
+        "urunBoy": "5,2",
+        "urunEn": "5,2",
+        "urunYukseklik": "20,2",
+        "koliBrutKg": "3,215",
+        "adetNetKg": "0,26",
+        "koliBoy": "21,5",
+        "koliEn": "16,5",
+        "koliYukseklik": "28,8",
+        "paletSira": "24",
+        "paletYuk": "5",
+        "paletToplam": "120",
+        "rafOmru": "BOŞ"
+    },
+    {
+        "barkod": "8684254001659",
+        "sap": "410801589",
+        "mensei": "Türkiye",
+        "marka": "JAGLER",
+        "kategori": "SAÇ SPREYİ",
+        "varyant": "Keratin",
+        "urunSistemAdi": "JAGLER MINERAL SERIES HAIR SPRAY STRONG HOLD KERATİN - 400 ML",
+        "gramaj": "400 ml",
+        "cinsiyet": "Unisex",
+        "urunSatisAdi": "Jagler Mineral Serisi Keratin Saç Spreyi / Güçlü Tutuş 400 ml",
+        "koliIciAdet": "12",
+        "urunBoy": "5,2",
+        "urunEn": "5,2",
+        "urunYukseklik": "27,5",
+        "koliBrutKg": "4,3975",
+        "adetNetKg": "0,355",
+        "koliBoy": "21,6",
+        "koliEn": "16,7",
+        "koliYukseklik": "28,8",
+        "paletSira": "24",
+        "paletYuk": "5",
+        "paletToplam": "120",
+        "rafOmru": "BOŞ"
+    },
+    {
+        "barkod": "8684254001666",
+        "sap": "410801588",
+        "mensei": "Türkiye",
+        "marka": "JAGLER",
+        "kategori": "SAÇ SPREYİ",
+        "varyant": "Extra Strong Hold",
+        "urunSistemAdi": "JAGLER MINERAL SERIES HAIR SPRAY  EXTRA STRONG HOLD - 400 ML",
+        "gramaj": "400 ml",
+        "cinsiyet": "Unisex",
+        "urunSatisAdi": "Jagler Mineral Serisi Saç Spreyi Ekstra / Güçlü Tutuş 400 ml",
+        "koliIciAdet": "12",
+        "urunBoy": "5,2",
+        "urunEn": "5,2",
+        "urunYukseklik": "27,5",
+        "koliBrutKg": "4,3975",
+        "adetNetKg": "0,355",
+        "koliBoy": "21,6",
+        "koliEn": "16,7",
+        "koliYukseklik": "28",
+        "paletSira": "14",
+        "paletYuk": "5",
+        "paletToplam": "70",
+        "rafOmru": "BOŞ"
+    },
+    {
+        "barkod": "8684254000133",
+        "sap": "410800400",
+        "mensei": "Türkiye",
+        "marka": "HUNCA CARE",
+        "kategori": "ŞAMPUAN",
+        "varyant": "Defne-Sarımsak",
+        "urunSistemAdi": "HUNCA CARE DEFNE&SARIMSAK SAMPUAN 675ML#",
+        "gramaj": "675 ml",
+        "cinsiyet": "Unisex",
+        "urunSatisAdi": "Hunca Care Defne ve Saırmsaklı Şampuan 675 ml",
+        "koliIciAdet": "12",
+        "urunBoy": "6,8",
+        "urunEn": "6,8",
+        "urunYukseklik": "25",
+        "koliBrutKg": "9,31",
+        "adetNetKg": "0,755",
+        "koliBoy": "28",
+        "koliEn": "22",
+        "koliYukseklik": "28",
+        "paletSira": "14",
+        "paletYuk": "5",
+        "paletToplam": "70",
+        "rafOmru": "BOŞ"
+    },
+    {
+        "barkod": "8684254000089",
+        "sap": "410800401",
+        "mensei": "Türkiye",
+        "marka": "HUNCA CARE",
+        "kategori": "ŞAMPUAN",
+        "varyant": "Z.yağı-Argan",
+        "urunSistemAdi": "HUNCA CARE ZEYTIN&ARGAN SAMPUAN 675ML#",
+        "gramaj": "675 ml",
+        "cinsiyet": "Unisex",
+        "urunSatisAdi": "Hunca Care Argan ve Zeyinyağlı Şampuan 675 ml",
+        "koliIciAdet": "12",
+        "urunBoy": "6,8",
+        "urunEn": "6,8",
+        "urunYukseklik": "25",
+        "koliBrutKg": "9,31",
+        "adetNetKg": "0,755",
+        "koliBoy": "28",
+        "koliEn": "22",
+        "koliYukseklik": "28",
+        "paletSira": "14",
+        "paletYuk": "5",
+        "paletToplam": "70",
+        "rafOmru": "BOŞ"
+    },
+    {
+        "barkod": "8684254000515",
+        "sap": "410800402",
+        "mensei": "Türkiye",
+        "marka": "HUNCA CARE",
+        "kategori": "ŞAMPUAN",
+        "varyant": "Bıttım-Çörek Otu",
+        "urunSistemAdi": "HUNCA CARE BITTIM&C.OTU SAMPUAN 675ML#",
+        "gramaj": "675 ml",
+        "cinsiyet": "Unisex",
+        "urunSatisAdi": "Hunca Care Bıttım ve Çörek Otlu Şampuan 675 ml",
+        "koliIciAdet": "12",
+        "urunBoy": "6,5",
+        "urunEn": "6,5",
+        "urunYukseklik": "26",
+        "koliBrutKg": "9,31",
+        "adetNetKg": "0,755",
+        "koliBoy": "28",
+        "koliEn": "22",
+        "koliYukseklik": "28",
+        "paletSira": "14",
+        "paletYuk": "5",
+        "paletToplam": "70",
+        "rafOmru": "BOŞ"
+    },
+    {
+        "barkod": "8684254000065",
+        "sap": "410800773",
+        "mensei": "Türkiye",
+        "marka": "HUNCA CARE",
+        "kategori": "ŞAMPUAN",
+        "varyant": "Biberiye-Yulaf",
+        "urunSistemAdi": "HUNCA CARE BIBERIYE/YULAF SAMPUAN 675ML#",
+        "gramaj": "675 ml",
+        "cinsiyet": "Unisex",
+        "urunSatisAdi": "Hunca Care Biberiye ve Yulaflı Şampuan 675 ml",
+        "koliIciAdet": "12",
+        "urunBoy": "6,8",
+        "urunEn": "6,8",
+        "urunYukseklik": "25",
+        "koliBrutKg": "9,31",
+        "adetNetKg": "0,755",
+        "koliBoy": "28",
+        "koliEn": "22",
+        "koliYukseklik": "28",
+        "paletSira": "14",
+        "paletYuk": "5",
+        "paletToplam": "70",
+        "rafOmru": "BOŞ"
+    },
+    {
+        "barkod": "8684254000140",
+        "sap": "410801089",
+        "mensei": "Türkiye",
+        "marka": "HUNCA CARE",
+        "kategori": "ŞAMPUAN",
+        "varyant": "Isırgan Otu",
+        "urunSistemAdi": "HUNCA CARE ISIRGAN OTU SAMPUANI 675ML#",
+        "gramaj": "675 ml",
+        "cinsiyet": "Unisex",
+        "urunSatisAdi": "Hunca Care ısırgan Otlu Şampuan 675 ml",
+        "koliIciAdet": "12",
+        "urunBoy": "6,8",
+        "urunEn": "6,8",
+        "urunYukseklik": "25",
+        "koliBrutKg": "9,31",
+        "adetNetKg": "0,755",
+        "koliBoy": "28",
+        "koliEn": "22",
+        "koliYukseklik": "28",
+        "paletSira": "14",
+        "paletYuk": "5",
+        "paletToplam": "70",
+        "rafOmru": "BOŞ"
+    },
+    {
+        "barkod": "8684254000072",
+        "sap": "410801372",
+        "mensei": "Türkiye",
+        "marka": "HUNCA CARE",
+        "kategori": "ŞAMPUAN",
+        "varyant": "Keratin",
+        "urunSistemAdi": "HUNCA CARE KERATIN SAMPUAN 675ML#",
+        "gramaj": "675 ml",
+        "cinsiyet": "Unisex",
+        "urunSatisAdi": "Hunca Care Keratinli Şampuan 675 ml",
+        "koliIciAdet": "12",
+        "urunBoy": "6,8",
+        "urunEn": "6,8",
+        "urunYukseklik": "25",
+        "koliBrutKg": "9,31",
+        "adetNetKg": "0,755",
+        "koliBoy": "28",
+        "koliEn": "22",
+        "koliYukseklik": "28",
+        "paletSira": "14",
+        "paletYuk": "5",
+        "paletToplam": "70",
+        "rafOmru": "BOŞ"
+    },
+    {
+        "barkod": "8684254000096",
+        "sap": "410801403",
+        "mensei": "Türkiye",
+        "marka": "HUNCA CARE",
+        "kategori": "ŞAMPUAN",
+        "varyant": "Papatya",
+        "urunSistemAdi": "H.CARE BITK.KOMPLEKS SAMPUAN 675ML R21#",
+        "gramaj": "675 ml",
+        "cinsiyet": "Unisex",
+        "urunSatisAdi": "Hunca Care Bitki Kompleks Şampuan 675 ml",
+        "koliIciAdet": "12",
+        "urunBoy": "6,8",
+        "urunEn": "6,8",
+        "urunYukseklik": "25",
+        "koliBrutKg": "9,31",
+        "adetNetKg": "0,755",
+        "koliBoy": "28",
+        "koliEn": "22",
+        "koliYukseklik": "19,5",
+        "paletSira": "14",
+        "paletYuk": "7",
+        "paletToplam": "98",
+        "rafOmru": "BOŞ"
+    },
+    {
+        "barkod": "8684254000058",
+        "sap": "410800404",
+        "mensei": "Türkiye",
+        "marka": "HUNCA CARE",
+        "kategori": "SAÇ KREMİ",
+        "varyant": "Z.yağı-Argan",
+        "urunSistemAdi": "HUNCA CARE ZEYTIN&ARGAN SAC KREMI 400ML#",
+        "gramaj": "400 ml",
+        "cinsiyet": "Unisex",
+        "urunSatisAdi": "Hunca Care Argan ve Zeyinyağlı Saç Kremi 400 ml",
+        "koliIciAdet": "12",
+        "urunBoy": "6,3",
+        "urunEn": "6,3",
+        "urunYukseklik": "19",
+        "koliBrutKg": "5,34",
+        "adetNetKg": "0,423",
+        "koliBoy": "29",
+        "koliEn": "21",
+        "koliYukseklik": "19,5",
+        "paletSira": "14",
+        "paletYuk": "7",
+        "paletToplam": "98",
+        "rafOmru": "BOŞ"
+    },
+    {
+        "barkod": "8684254000102",
+        "sap": "410800405",
+        "mensei": "Türkiye",
+        "marka": "HUNCA CARE",
+        "kategori": "SAÇ KREMİ",
+        "varyant": "Defne-Sarımsak",
+        "urunSistemAdi": "HUNCA CARE DEFNE&SARIM. SAC KREMI 400ML#",
+        "gramaj": "400 ml",
+        "cinsiyet": "Unisex",
+        "urunSatisAdi": "Hunca Care Defne ve Saırmsaklı Şaç Kremi 400 ml",
+        "koliIciAdet": "12",
+        "urunBoy": "6,3",
+        "urunEn": "6,3",
+        "urunYukseklik": "19",
+        "koliBrutKg": "5,34",
+        "adetNetKg": "0,423",
+        "koliBoy": "29",
+        "koliEn": "21",
+        "koliYukseklik": "13",
+        "paletSira": "8",
+        "paletYuk": "10",
+        "paletToplam": "80",
+        "rafOmru": "BOŞ"
+    },
+    {
+        "barkod": "8690973507778",
+        "sap": "410801534",
+        "mensei": "Türkiye",
+        "marka": "HUNCA CARE",
+        "kategori": "MASAJ JELİ",
+        "varyant": "At Kestanesi",
+        "urunSistemAdi": "HUNCA CARE AT KESTANESI 500ML/YF#",
+        "gramaj": "500 ml",
+        "cinsiyet": "Unisex",
+        "urunSatisAdi": "Hunca Care At Kestanesi Masaj Jeli 500 ml",
+        "koliIciAdet": "12",
+        "urunBoy": "9,5",
+        "urunEn": "9,5",
+        "urunYukseklik": "10,7",
+        "koliBrutKg": "6,98",
+        "adetNetKg": "0,555",
+        "koliBoy": "38",
+        "koliEn": "29,6",
+        "koliYukseklik": "23,5",
+        "paletSira": "14",
+        "paletYuk": "6",
+        "paletToplam": "84",
+        "rafOmru": "BOŞ"
+    },
+    {
+        "barkod": "8690973390059",
+        "sap": "407000263",
+        "mensei": "Türkiye",
+        "marka": "HUNCA CARE",
+        "kategori": "DUŞ JELİ",
+        "varyant": "Melon",
+        "urunSistemAdi": "HC CREAMY SHOWER GEL-MELON 500ML#",
+        "gramaj": " 500 ml",
+        "cinsiyet": "Unisex",
+        "urunSatisAdi": "Hunca Care Creamy Kavunlu Duş Jeli 500 ml",
+        "koliIciAdet": "18",
+        "urunBoy": "7",
+        "urunEn": "7",
+        "urunYukseklik": "22",
+        "koliBrutKg": "10,615",
+        "adetNetKg": "0,575",
+        "koliBoy": "38",
+        "koliEn": "22",
+        "koliYukseklik": "23,5",
+        "paletSira": "14",
+        "paletYuk": "6",
+        "paletToplam": "84",
+        "rafOmru": "BOŞ"
+    },
+    {
+        "barkod": "8690973390066",
+        "sap": "407000264",
+        "mensei": "Türkiye",
+        "marka": "HUNCA CARE",
+        "kategori": "DUŞ JELİ",
+        "varyant": "Blackberry",
+        "urunSistemAdi": "HC CREAMY SHOWER GEL-BLACKBERRY 500ML#",
+        "gramaj": " 500 ml",
+        "cinsiyet": "Unisex",
+        "urunSatisAdi": "Hunca Care Creamy Böğütlenli Duş Jeli 500 ml",
+        "koliIciAdet": "18",
+        "urunBoy": "7",
+        "urunEn": "7",
+        "urunYukseklik": "22",
+        "koliBrutKg": "10,615",
+        "adetNetKg": "0,575",
+        "koliBoy": "38",
+        "koliEn": "22",
+        "koliYukseklik": "23,5",
+        "paletSira": "14",
+        "paletYuk": "6",
+        "paletToplam": "84",
+        "rafOmru": "BOŞ"
+    },
+    {
+        "barkod": "8690973390073",
+        "sap": "407000265",
+        "mensei": "Türkiye",
+        "marka": "HUNCA CARE",
+        "kategori": "DUŞ JELİ",
+        "varyant": "Pineapple",
+        "urunSistemAdi": "HC CREAMY SHOWER GEL- PINEAPPLE 500ML#",
+        "gramaj": " 500 ml",
+        "cinsiyet": "Unisex",
+        "urunSatisAdi": "Hunca Care Creamy Hindistan Cevizli Duş Jeli 500 ml",
+        "koliIciAdet": "18",
+        "urunBoy": "7",
+        "urunEn": "7",
+        "urunYukseklik": "22",
+        "koliBrutKg": "10,615",
+        "adetNetKg": "0,575",
+        "koliBoy": "38",
+        "koliEn": "22",
+        "koliYukseklik": "23,5",
+        "paletSira": "6",
+        "paletYuk": "6",
+        "paletToplam": "36",
+        "rafOmru": "BOŞ"
+    },
+    {
+        "barkod": "8684254001369",
+        "sap": "900004267",
+        "mensei": "Türkiye",
+        "marka": "JAGLER",
+        "kategori": "KOFRE",
+        "varyant": "Black",
+        "urunSistemAdi": "JAGLER BLACK KOFRE (M) EDT90+DE0150",
+        "gramaj": "90 ml + 150 ml",
+        "cinsiyet": "Erkek ",
+        "urunSatisAdi": "Jagler Black Erkek Parfüm Seti ( Edt 90 ml  & Deodorant 150 ml )",
+        "koliIciAdet": "12",
+        "urunBoy": "15,5",
+        "urunEn": "6,1",
+        "urunYukseklik": "21,8",
+        "koliBrutKg": "6,02",
+        "adetNetKg": "0,47",
+        "koliBoy": "39",
+        "koliEn": "33",
+        "koliYukseklik": "23,5",
+        "paletSira": "6",
+        "paletYuk": "6",
+        "paletToplam": "36",
+        "rafOmru": "BOŞ"
+    },
+    {
+        "barkod": "8684254000959",
+        "sap": "900004253",
+        "mensei": "Türkiye",
+        "marka": "JAGLER",
+        "kategori": "KOFRE",
+        "varyant": "Hero",
+        "urunSistemAdi": "JAGLER HERO KUTU KOFRE (M) 90EDT+DEO",
+        "gramaj": "90 ml + 150 ml",
+        "cinsiyet": "Erkek ",
+        "urunSatisAdi": "Jagler Hero Erkek Parfüm Seti ( Edt 90 ml  & Deodorant 150 ml )",
+        "koliIciAdet": "12",
+        "urunBoy": "15,5",
+        "urunEn": "6,1",
+        "urunYukseklik": "21,8",
+        "koliBrutKg": "6,02",
+        "adetNetKg": "0,47",
+        "koliBoy": "39",
+        "koliEn": "33",
+        "koliYukseklik": "23,5",
+        "paletSira": "6",
+        "paletYuk": "6",
+        "paletToplam": "36",
+        "rafOmru": "BOŞ"
+    },
+    {
+        "barkod": "8684254001338",
+        "sap": "900004264",
+        "mensei": "Türkiye",
+        "marka": "JAGLER",
+        "kategori": "KOFRE",
+        "varyant": "Klasik",
+        "urunSistemAdi": "JAGLER CLAS. KOFRE (M) EDT90+DE0150 ",
+        "gramaj": "90 ml + 150 ml",
+        "cinsiyet": "Erkek ",
+        "urunSatisAdi": "Jagler Classic Erkek Parfüm Seti ( Edt 90 ml  & Deodorant 150 ml )",
+        "koliIciAdet": "12",
+        "urunBoy": "15,5",
+        "urunEn": "6,1",
+        "urunYukseklik": "21,8",
+        "koliBrutKg": "6,02",
+        "adetNetKg": "0,47",
+        "koliBoy": "39",
+        "koliEn": "33",
+        "koliYukseklik": "23,5",
+        "paletSira": "6",
+        "paletYuk": "6",
+        "paletToplam": "36",
+        "rafOmru": "BOŞ"
+    },
+    {
+        "barkod": "8684254000935",
+        "sap": "900004256",
+        "mensei": "Türkiye",
+        "marka": "JAGLER",
+        "kategori": "KOFRE",
+        "varyant": "Extreme",
+        "urunSistemAdi": "JAGLER EXTREME KUTU KOFRE (M) 90EDT+DEO",
+        "gramaj": "90 ml + 150 ml",
+        "cinsiyet": "Erkek ",
+        "urunSatisAdi": "Jagler Extreme Erkek Parfüm Seti ( Edt 90 ml  & Deodorant 150 ml )",
+        "koliIciAdet": "12",
+        "urunBoy": "15,5",
+        "urunEn": "6,1",
+        "urunYukseklik": "21,8",
+        "koliBrutKg": "6,02",
+        "adetNetKg": "0,47",
+        "koliBoy": "39",
+        "koliEn": "33",
+        "koliYukseklik": "23,5",
+        "paletSira": "6",
+        "paletYuk": "6",
+        "paletToplam": "36",
+        "rafOmru": "BOŞ"
+    },
+    {
+        "barkod": "8684254001635",
+        "sap": "900004258",
+        "mensei": "Türkiye",
+        "marka": "JAGLER",
+        "kategori": "KOFRE",
+        "varyant": "Pearl",
+        "urunSistemAdi": "JAGLER PEARL KUTU KOFRE (W) EDT+DEO",
+        "gramaj": "90 ml + 150 ml",
+        "cinsiyet": "Kadın ",
+        "urunSatisAdi": "Jagler Pearl Kadın Parfüm Seti ( Edt 60 ml  & Deodorant 150 ml )",
+        "koliIciAdet": "12",
+        "urunBoy": "15,5",
+        "urunEn": "6,1",
+        "urunYukseklik": "21,8",
+        "koliBrutKg": "4,6275",
+        "adetNetKg": "0,365",
+        "koliBoy": "39",
+        "koliEn": "33,5",
+        "koliYukseklik": "23,5",
+        "paletSira": "6",
+        "paletYuk": "6",
+        "paletToplam": "36",
+        "rafOmru": "BOŞ"
+    },
+    {
+        "barkod": "8684254000942",
+        "sap": "900004255",
+        "mensei": "Türkiye",
+        "marka": "JAGLER",
+        "kategori": "KOFRE",
+        "varyant": "Energy",
+        "urunSistemAdi": "JAGLER ENERGY KUTU KOFRE (M) 90EDT+DEO",
+        "gramaj": "90 ml + 150 ml",
+        "cinsiyet": "Erkek ",
+        "urunSatisAdi": "Jagler Energy Erkek Parfüm Seti (Edt 90 ml  & Deodorant 150 ml )",
+        "koliIciAdet": "12",
+        "urunBoy": "15,5",
+        "urunEn": "6,1",
+        "urunYukseklik": "21,8",
+        "koliBrutKg": "6,02",
+        "adetNetKg": "0,47",
+        "koliBoy": "39",
+        "koliEn": "33",
+        "koliYukseklik": "23,5",
+        "paletSira": "6",
+        "paletYuk": "6",
+        "paletToplam": "36",
+        "rafOmru": "BOŞ"
+    },
+    {
+        "barkod": "8684254001352",
+        "sap": "900004265",
+        "mensei": "Türkiye",
+        "marka": "JAGLER",
+        "kategori": "KOFRE",
+        "varyant": "Sport",
+        "urunSistemAdi": "JAGLER SPORT KOFRE M EDT90+DE0150 ",
+        "gramaj": "90 ml + 150 ml",
+        "cinsiyet": "Erkek ",
+        "urunSatisAdi": "Jagler Sport Erkek Parfüm Seti ( Edt 90 ml  & Deodorant 150 mlt )",
+        "koliIciAdet": "12",
+        "urunBoy": "15,5",
+        "urunEn": "6,1",
+        "urunYukseklik": "21,8",
+        "koliBrutKg": "6,02",
+        "adetNetKg": "0,47",
+        "koliBoy": "39",
+        "koliEn": "33",
+        "koliYukseklik": "23,5",
+        "paletSira": "6",
+        "paletYuk": "6",
+        "paletToplam": "36",
+        "rafOmru": "BOŞ"
+    },
+    {
+        "barkod": "8684254001024",
+        "sap": "900004257",
+        "mensei": "Türkiye",
+        "marka": "JAGLER",
+        "kategori": "KOFRE",
+        "varyant": "Gold",
+        "urunSistemAdi": "JAGLER GOLD KUTU KOFRE (W) EDT+DEO",
+        "gramaj": "60 ml + 150 ml",
+        "cinsiyet": "Kadın",
+        "urunSatisAdi": "Jagler Gold Kadın Parfüm Seti ( Edt 60 ml  & Deodorant 150 ml )",
+        "koliIciAdet": "12",
+        "urunBoy": "15,5",
+        "urunEn": "6,1",
+        "urunYukseklik": "21,8",
+        "koliBrutKg": "4,6275",
+        "adetNetKg": "0,365",
+        "koliBoy": "39",
+        "koliEn": "33,5",
+        "koliYukseklik": "13",
+        "paletSira": "13",
+        "paletYuk": "12",
+        "paletToplam": "156",
+        "rafOmru": "BOŞ"
+    },
+    {
+        "barkod": "8684254001611",
+        "sap": "400500361",
+        "mensei": "Türkiye",
+        "marka": "JAGLER",
+        "kategori": "EDT",
+        "varyant": "Pearl",
+        "urunSistemAdi": "JAGLER PEARL EDT (W) 60ML",
+        "gramaj": "60 ml",
+        "cinsiyet": "Kadın",
+        "urunSatisAdi": "Jagler Pearl Kadın Edt Parfüm 60 ml",
+        "koliIciAdet": "12",
+        "urunBoy": "9",
+        "urunEn": "6,5",
+        "urunYukseklik": "11,6",
+        "koliBrutKg": "2,47",
+        "adetNetKg": "0,19",
+        "koliBoy": "28",
+        "koliEn": "27",
+        "koliYukseklik": "13",
+        "paletSira": "13",
+        "paletYuk": "12",
+        "paletToplam": "156",
+        "rafOmru": "BOŞ"
+    },
+    {
+        "barkod": "8684254000980",
+        "sap": "400500362",
+        "mensei": "Türkiye",
+        "marka": "JAGLER",
+        "kategori": "EDT",
+        "varyant": "Gold",
+        "urunSistemAdi": "JAGLER GOLD EDT (W) 60ML",
+        "gramaj": "60 ml",
+        "cinsiyet": "Kadın",
+        "urunSatisAdi": "Jagler Gold Kadın Edt Parfüm 60 ml",
+        "koliIciAdet": "12",
+        "urunBoy": "9",
+        "urunEn": "6,5",
+        "urunYukseklik": "11,6",
+        "koliBrutKg": "2,47",
+        "adetNetKg": "0,19",
+        "koliBoy": "28",
+        "koliEn": "27",
+        "koliYukseklik": "12",
+        "paletSira": "18",
+        "paletYuk": "10",
+        "paletToplam": "180",
+        "rafOmru": "BOŞ"
+    },
+    {
+        "barkod": "8684254001284",
+        "sap": "402700245",
+        "mensei": "Türkiye",
+        "marka": "JAGLER",
+        "kategori": "ROLL ON",
+        "varyant": "Sport",
+        "urunSistemAdi": "JAGLER SPORT ROLLON (M) 50ML ",
+        "gramaj": "50 ml",
+        "cinsiyet": "Erkek ",
+        "urunSatisAdi": "Jagler Sport Erkek Roll On 50 ml",
+        "koliIciAdet": "24",
+        "urunBoy": "4",
+        "urunEn": "4",
+        "urunYukseklik": "10,4",
+        "koliBrutKg": "2,1205",
+        "adetNetKg": "0,085",
+        "koliBoy": "25",
+        "koliEn": "17,5",
+        "koliYukseklik": "12",
+        "paletSira": "18",
+        "paletYuk": "10",
+        "paletToplam": "180",
+        "rafOmru": "BOŞ"
+    },
+    {
+        "barkod": "8684254000867",
+        "sap": "402700235",
+        "mensei": "Türkiye",
+        "marka": "JAGLER",
+        "kategori": "ROLL ON",
+        "varyant": "Hero",
+        "urunSistemAdi": "JAGLER HERO ROLLON M 50ML",
+        "gramaj": "50 ml",
+        "cinsiyet": "Erkek ",
+        "urunSatisAdi": "Jagler Hero Erkek Roll On 50 ml",
+        "koliIciAdet": "24",
+        "urunBoy": "4",
+        "urunEn": "4",
+        "urunYukseklik": "10,4",
+        "koliBrutKg": "2,1205",
+        "adetNetKg": "0,085",
+        "koliBoy": "25",
+        "koliEn": "17,5",
+        "koliYukseklik": "12",
+        "paletSira": "18",
+        "paletYuk": "10",
+        "paletToplam": "180",
+        "rafOmru": "BOŞ"
+    },
+    {
+        "barkod": "8684254001307",
+        "sap": "402700246",
+        "mensei": "Türkiye",
+        "marka": "JAGLER",
+        "kategori": "ROLL ON",
+        "varyant": "Storm",
+        "urunSistemAdi": "JAGLER STORM ROLLON (M) 50ML",
+        "gramaj": "50 ml",
+        "cinsiyet": "Erkek ",
+        "urunSatisAdi": "Jagler Storm Erkek Roll On 50 ml",
+        "koliIciAdet": "24",
+        "urunBoy": "4",
+        "urunEn": "4",
+        "urunYukseklik": "10,4",
+        "koliBrutKg": "2,1205",
+        "adetNetKg": "0,085",
+        "koliBoy": "25",
+        "koliEn": "17,5",
+        "koliYukseklik": "12",
+        "paletSira": "18",
+        "paletYuk": "10",
+        "paletToplam": "180",
+        "rafOmru": "BOŞ"
+    },
+    {
+        "barkod": "8684254001277",
+        "sap": "402700244",
+        "mensei": "Türkiye",
+        "marka": "JAGLER",
+        "kategori": "ROLL ON",
+        "varyant": "Klasik",
+        "urunSistemAdi": "JAGLER KLASIK ROLLON (M) 50ML ",
+        "gramaj": "50 ml",
+        "cinsiyet": "Erkek ",
+        "urunSatisAdi": "Jagler Classic Erkek Roll On 50 ml",
+        "koliIciAdet": "24",
+        "urunBoy": "4",
+        "urunEn": "4",
+        "urunYukseklik": "10,4",
+        "koliBrutKg": "2,1205",
+        "adetNetKg": "0,085",
+        "koliBoy": "25",
+        "koliEn": "17,5",
+        "koliYukseklik": "12",
+        "paletSira": "18",
+        "paletYuk": "10",
+        "paletToplam": "180",
+        "rafOmru": "BOŞ"
+    },
+    {
+        "barkod": "8684254001291",
+        "sap": "402700247",
+        "mensei": "Türkiye",
+        "marka": "JAGLER",
+        "kategori": "ROLL ON",
+        "varyant": "Black",
+        "urunSistemAdi": "JAGLER BLACK ROLLON (M) 50ML ",
+        "gramaj": "50 ml",
+        "cinsiyet": "Erkek ",
+        "urunSatisAdi": "Jagler Black Erkek Roll On 50 ml",
+        "koliIciAdet": "24",
+        "urunBoy": "4",
+        "urunEn": "4",
+        "urunYukseklik": "10,4",
+        "koliBrutKg": "2,1205",
+        "adetNetKg": "0,085",
+        "koliBoy": "25",
+        "koliEn": "17,5",
+        "koliYukseklik": "12",
+        "paletSira": "18",
+        "paletYuk": "10",
+        "paletToplam": "180",
+        "rafOmru": "BOŞ"
+    },
+    {
+        "barkod": "8684254000850",
+        "sap": "402700236",
+        "mensei": "Türkiye",
+        "marka": "JAGLER",
+        "kategori": "ROLL ON",
+        "varyant": "Energy",
+        "urunSistemAdi": "JAGLER ENERGY ROLLON (M) 50ML",
+        "gramaj": "50 ml",
+        "cinsiyet": "Erkek ",
+        "urunSatisAdi": "Jagler Energy Erkek Roll On 50 ml",
+        "koliIciAdet": "24",
+        "urunBoy": "4",
+        "urunEn": "4",
+        "urunYukseklik": "10,4",
+        "koliBrutKg": "2,1205",
+        "adetNetKg": "0,085",
+        "koliBoy": "25",
+        "koliEn": "17,5",
+        "koliYukseklik": "12",
+        "paletSira": "18",
+        "paletYuk": "10",
+        "paletToplam": "180",
+        "rafOmru": "BOŞ"
+    },
+    {
+        "barkod": "8684254000843",
+        "sap": "402700237",
+        "mensei": "Türkiye",
+        "marka": "JAGLER",
+        "kategori": "ROLL ON",
+        "varyant": "Extreme",
+        "urunSistemAdi": "JAGLER EXTREME ROLLON (M) 50ML",
+        "gramaj": "50 ml",
+        "cinsiyet": "Erkek ",
+        "urunSatisAdi": "Jagler Extreme Erkek Roll On 50 ml",
+        "koliIciAdet": "24",
+        "urunBoy": "4",
+        "urunEn": "4",
+        "urunYukseklik": "10,4",
+        "koliBrutKg": "2,1205",
+        "adetNetKg": "0,085",
+        "koliBoy": "25",
+        "koliEn": "17,5",
+        "koliYukseklik": "12",
+        "paletSira": "18",
+        "paletYuk": "10",
+        "paletToplam": "180",
+        "rafOmru": "BOŞ"
+    },
+    {
+        "barkod": "8684254001598",
+        "sap": "402700239",
+        "mensei": "Türkiye",
+        "marka": "JAGLER",
+        "kategori": "ROLL ON",
+        "varyant": "Pearl",
+        "urunSistemAdi": "JAGLER PEARL ROLLON (W) 50ML",
+        "gramaj": "50 ml",
+        "cinsiyet": "Kadın",
+        "urunSatisAdi": "Jagler Pearl Kadın Roll On 50 ml",
+        "koliIciAdet": "24",
+        "urunBoy": "4",
+        "urunEn": "4",
+        "urunYukseklik": "10,4",
+        "koliBrutKg": "2,09",
+        "adetNetKg": "0,085",
+        "koliBoy": "25",
+        "koliEn": "17,5",
+        "koliYukseklik": "12",
+        "paletSira": "18",
+        "paletYuk": "10",
+        "paletToplam": "180",
+        "rafOmru": "BOŞ"
+    },
+    {
+        "barkod": "8684254000966",
+        "sap": "402700238",
+        "mensei": "Türkiye",
+        "marka": "JAGLER",
+        "kategori": "ROLL ON",
+        "varyant": "Gold",
+        "urunSistemAdi": "JAGLER GOLD ROLLON (W) 50ML",
+        "gramaj": "50 ml",
+        "cinsiyet": "Kadın",
+        "urunSatisAdi": "Jagler Gold Kadın Roll On 50 ml",
+        "koliIciAdet": "24",
+        "urunBoy": "4",
+        "urunEn": "4",
+        "urunYukseklik": "10,4",
+        "koliBrutKg": "2,09",
+        "adetNetKg": "0,085",
+        "koliBoy": "25",
+        "koliEn": "17,5",
+        "koliYukseklik": "16",
+        "paletSira": "11",
+        "paletYuk": "9",
+        "paletToplam": "99",
+        "rafOmru": "BOŞ"
+    },
+    {
+        "barkod": "8684254001185",
+        "sap": "401500222",
+        "mensei": "Türkiye",
+        "marka": "JAGLER",
+        "kategori": "DEO",
+        "varyant": "Black",
+        "urunSistemAdi": "JAGLER BLACK DEO (M) 150ML ",
+        "gramaj": "150 ml",
+        "cinsiyet": "Erkek ",
+        "urunSatisAdi": "Jagler Black Erkek Deodorant 150 ml",
+        "koliIciAdet": "24",
+        "urunBoy": "5,2",
+        "urunEn": "5,2",
+        "urunYukseklik": "14",
+        "koliBrutKg": "3,22",
+        "adetNetKg": "0,127",
+        "koliBoy": "33",
+        "koliEn": "23,4",
+        "koliYukseklik": "16",
+        "paletSira": "11",
+        "paletYuk": "9",
+        "paletToplam": "99",
+        "rafOmru": "BOŞ"
+    },
+    {
+        "barkod": "8684254001208",
+        "sap": "401500227",
+        "mensei": "Türkiye",
+        "marka": "JAGLER",
+        "kategori": "DEO",
+        "varyant": "Black Magic",
+        "urunSistemAdi": "BLACK MAGIC DEO (M) 150ML ",
+        "gramaj": "150 ml",
+        "cinsiyet": "Erkek ",
+        "urunSatisAdi": "Jagler Black Magic Erkek Deodorant 150 ml",
+        "koliIciAdet": "24",
+        "urunBoy": "5,2",
+        "urunEn": "5,2",
+        "urunYukseklik": "14",
+        "koliBrutKg": "3,213",
+        "adetNetKg": "0,127",
+        "koliBoy": "33",
+        "koliEn": "23,4",
+        "koliYukseklik": "16",
+        "paletSira": "11",
+        "paletYuk": "9",
+        "paletToplam": "99",
+        "rafOmru": "BOŞ"
+    },
+    {
+        "barkod": "8684254000911",
+        "sap": "401500217",
+        "mensei": "Türkiye",
+        "marka": "JAGLER",
+        "kategori": "DEO",
+        "varyant": "Energy",
+        "urunSistemAdi": "JAGLER ENERGY DEO (M) 150ML",
+        "gramaj": "150 ml",
+        "cinsiyet": "Erkek ",
+        "urunSatisAdi": "Jagler Energy Erkek Deodorant 150 ml",
+        "koliIciAdet": "24",
+        "urunBoy": "5,2",
+        "urunEn": "5,2",
+        "urunYukseklik": "14",
+        "koliBrutKg": "3,22",
+        "adetNetKg": "0,127",
+        "koliBoy": "33",
+        "koliEn": "23,4",
+        "koliYukseklik": "20",
+        "paletSira": "16",
+        "paletYuk": "7",
+        "paletToplam": "112",
+        "rafOmru": "BOŞ"
+    },
+    {
+        "barkod": "8684254001000",
+        "sap": "402000613",
+        "mensei": "Türkiye",
+        "marka": "JAGLER",
+        "kategori": "DEO",
+        "varyant": "Gold",
+        "urunSistemAdi": "JAGLER GOLD DEO (W) 150ML",
+        "gramaj": "150 ml",
+        "cinsiyet": "Kadın ",
+        "urunSatisAdi": "Jagler Gold Kadın Deodorant 150 ml",
+        "koliIciAdet": "24",
+        "urunBoy": "4,491",
+        "urunEn": "4,491",
+        "urunYukseklik": "17,6",
+        "koliBrutKg": "3,17",
+        "adetNetKg": "0,1275",
+        "koliBoy": "27,4",
+        "koliEn": "18,8",
+        "koliYukseklik": "16",
+        "paletSira": "11",
+        "paletYuk": "9",
+        "paletToplam": "99",
+        "rafOmru": "BOŞ"
+    },
+    {
+        "barkod": "8684254001192",
+        "sap": "401500221",
+        "mensei": "Türkiye",
+        "marka": "JAGLER",
+        "kategori": "DEO",
+        "varyant": "Storm",
+        "urunSistemAdi": "JAGLER STORM DEO (M) 150ML ",
+        "gramaj": "150 ml",
+        "cinsiyet": "Erkek ",
+        "urunSatisAdi": "Jagler Storm Erkek Deodorant 150 ml",
+        "koliIciAdet": "24",
+        "urunBoy": "5,2",
+        "urunEn": "5,2",
+        "urunYukseklik": "14",
+        "koliBrutKg": "3,22",
+        "adetNetKg": "0,127",
+        "koliBoy": "33",
+        "koliEn": "23,4",
+        "koliYukseklik": "16",
+        "paletSira": "11",
+        "paletYuk": "9",
+        "paletToplam": "99",
+        "rafOmru": "BOŞ"
+    },
+    {
+        "barkod": "8684254000928",
+        "sap": "401500216",
+        "mensei": "Türkiye",
+        "marka": "JAGLER",
+        "kategori": "DEO",
+        "varyant": "Hero",
+        "urunSistemAdi": "JAGLER HERO DEO (M) 150ML",
+        "gramaj": "150 ml",
+        "cinsiyet": "Erkek ",
+        "urunSatisAdi": "Jagler Hero Erkek Deodorant 150 ml",
+        "koliIciAdet": "24",
+        "urunBoy": "5,2",
+        "urunEn": "5,2",
+        "urunYukseklik": "14",
+        "koliBrutKg": "3,22",
+        "adetNetKg": "0,127",
+        "koliBoy": "33",
+        "koliEn": "23,4",
+        "koliYukseklik": "16",
+        "paletSira": "11",
+        "paletYuk": "9",
+        "paletToplam": "99",
+        "rafOmru": "BOŞ"
+    },
+    {
+        "barkod": "8684254001178",
+        "sap": "401500220",
+        "mensei": "Türkiye",
+        "marka": "JAGLER",
+        "kategori": "DEO",
+        "varyant": "Sport",
+        "urunSistemAdi": "JAGLER SPORT DEO M 150Ml",
+        "gramaj": "150 ml",
+        "cinsiyet": "Erkek ",
+        "urunSatisAdi": "Jagler Sport Erkek Deodorant 150 ml",
+        "koliIciAdet": "24",
+        "urunBoy": "5,2",
+        "urunEn": "5,2",
+        "urunYukseklik": "14",
+        "koliBrutKg": "3,22",
+        "adetNetKg": "0,127",
+        "koliBoy": "33",
+        "koliEn": "23,4",
+        "koliYukseklik": "16",
+        "paletSira": "11",
+        "paletYuk": "9",
+        "paletToplam": "99",
+        "rafOmru": "BOŞ"
+    },
+    {
+        "barkod": "8684254000904",
+        "sap": "401500218",
+        "mensei": "Türkiye",
+        "marka": "JAGLER",
+        "kategori": "DEO",
+        "varyant": "Extreme",
+        "urunSistemAdi": "JAGLER EXTREME DEO (M) 150ML",
+        "gramaj": "150 ml",
+        "cinsiyet": "Erkek ",
+        "urunSatisAdi": "Jagler Extreme Erkek Deodorant 150 ml",
+        "koliIciAdet": "24",
+        "urunBoy": "5,2",
+        "urunEn": "5,2",
+        "urunYukseklik": "14",
+        "koliBrutKg": "3,22",
+        "adetNetKg": "0,127",
+        "koliBoy": "33",
+        "koliEn": "23,4",
+        "koliYukseklik": "16",
+        "paletSira": "11",
+        "paletYuk": "9",
+        "paletToplam": "99",
+        "rafOmru": "BOŞ"
+    },
+    {
+        "barkod": "8684254001154",
+        "sap": "401500219",
+        "mensei": "Türkiye",
+        "marka": "JAGLER",
+        "kategori": "DEO",
+        "varyant": "Klasik",
+        "urunSistemAdi": "JAGLER CLAS DEO (M) 150ML ",
+        "gramaj": "150 ml",
+        "cinsiyet": "Erkek ",
+        "urunSatisAdi": "Jagler Classic Erkek Deodorant 150 ml",
+        "koliIciAdet": "24",
+        "urunBoy": "5,2",
+        "urunEn": "5,2",
+        "urunYukseklik": "14",
+        "koliBrutKg": "3,22",
+        "adetNetKg": "0,127",
+        "koliBoy": "33",
+        "koliEn": "23,4",
+        "koliYukseklik": "20",
+        "paletSira": "16",
+        "paletYuk": "7",
+        "paletToplam": "112",
+        "rafOmru": "BOŞ"
+    },
+    {
+        "barkod": "8684254001499",
+        "sap": "402000614",
+        "mensei": "Türkiye",
+        "marka": "JAGLER",
+        "kategori": "DEO",
+        "varyant": "Pearl",
+        "urunSistemAdi": "JAGLER PEARL DEO (W) 150ML",
+        "gramaj": "150 ml",
+        "cinsiyet": "Kadın",
+        "urunSatisAdi": "Jagler Pearl Kadın Deodorant 150 ml",
+        "koliIciAdet": "24",
+        "urunBoy": "4,491",
+        "urunEn": "4,491",
+        "urunYukseklik": "17,6",
+        "koliBrutKg": "3,17",
+        "adetNetKg": "0,1275",
+        "koliBoy": "27,4",
+        "koliEn": "18,8",
+        "koliYukseklik": "12",
+        "paletSira": "18",
+        "paletYuk": "10",
+        "paletToplam": "180",
+        "rafOmru": "BOŞ"
+    },
+    {
+        "barkod": "8684254000270",
+        "sap": "402700212",
+        "mensei": "Türkiye",
+        "marka": "SHE",
+        "kategori": "ROLL ON",
+        "varyant": "Love",
+        "urunSistemAdi": "SHE LOVE ROLLON (W) 50ML",
+        "gramaj": "50 ml",
+        "cinsiyet": "Kadın",
+        "urunSatisAdi": "She Love Kadın Roll On 50 ml",
+        "koliIciAdet": "24",
+        "urunBoy": "4",
+        "urunEn": "4",
+        "urunYukseklik": "10,4",
+        "koliBrutKg": "1,97",
+        "adetNetKg": "0,072",
+        "koliBoy": "25",
+        "koliEn": "17,5",
+        "koliYukseklik": "12",
+        "paletSira": "18",
+        "paletYuk": "10",
+        "paletToplam": "180",
+        "rafOmru": "BOŞ"
+    },
+    {
+        "barkod": "8684254000287",
+        "sap": "402700211",
+        "mensei": "Türkiye",
+        "marka": "SHE",
+        "kategori": "ROLL ON",
+        "varyant": "Cool",
+        "urunSistemAdi": "SHE COOL ROLLON (W) 50ML ",
+        "gramaj": "50 ml",
+        "cinsiyet": "Kadın",
+        "urunSatisAdi": "She Cool Kadın Roll On 50 ml",
+        "koliIciAdet": "24",
+        "urunBoy": "4",
+        "urunEn": "4",
+        "urunYukseklik": "10,4",
+        "koliBrutKg": "1,97",
+        "adetNetKg": "0,072",
+        "koliBoy": "25",
+        "koliEn": "17,5",
+        "koliYukseklik": "12",
+        "paletSira": "18",
+        "paletYuk": "10",
+        "paletToplam": "180",
+        "rafOmru": "BOŞ"
+    },
+    {
+        "barkod": "8684254000294",
+        "sap": "402700209",
+        "mensei": "Türkiye",
+        "marka": "SHE",
+        "kategori": "ROLL ON",
+        "varyant": "Sexy",
+        "urunSistemAdi": "SHE SEXY ROLLON (W) 50ML ",
+        "gramaj": "50 ml",
+        "cinsiyet": "Kadın",
+        "urunSatisAdi": "She LSexy Kadın Roll On 50 ml",
+        "koliIciAdet": "24",
+        "urunBoy": "4",
+        "urunEn": "4",
+        "urunYukseklik": "10,4",
+        "koliBrutKg": "1,97",
+        "adetNetKg": "0,072",
+        "koliBoy": "25",
+        "koliEn": "17,5",
+        "koliYukseklik": "12",
+        "paletSira": "18",
+        "paletYuk": "10",
+        "paletToplam": "180",
+        "rafOmru": "BOŞ"
+    },
+    {
+        "barkod": "8684254000317",
+        "sap": "402700213",
+        "mensei": "Türkiye",
+        "marka": "SHE",
+        "kategori": "ROLL ON",
+        "varyant": "Clubber",
+        "urunSistemAdi": "SHE CLUBBER ROLLON (W) 50ML ",
+        "gramaj": "50 ml",
+        "cinsiyet": "Kadın",
+        "urunSatisAdi": "She Clubber Kadın Roll On 50 ml",
+        "koliIciAdet": "24",
+        "urunBoy": "4",
+        "urunEn": "4",
+        "urunYukseklik": "10,4",
+        "koliBrutKg": "1,97",
+        "adetNetKg": "0,072",
+        "koliBoy": "25",
+        "koliEn": "17,5",
+        "koliYukseklik": "12",
+        "paletSira": "18",
+        "paletYuk": "10",
+        "paletToplam": "180",
+        "rafOmru": "BOŞ"
+    },
+    {
+        "barkod": "8684254000263",
+        "sap": "402700210",
+        "mensei": "Türkiye",
+        "marka": "SHE",
+        "kategori": "ROLL ON",
+        "varyant": "Fun",
+        "urunSistemAdi": "SHE FUN ROLLON (W) 50ML ",
+        "gramaj": "50 ml",
+        "cinsiyet": "Kadın",
+        "urunSatisAdi": "She Fun Kadın Roll On 50 ml",
+        "koliIciAdet": "24",
+        "urunBoy": "4",
+        "urunEn": "4",
+        "urunYukseklik": "10,4",
+        "koliBrutKg": "1,97",
+        "adetNetKg": "0,072",
+        "koliBoy": "25",
+        "koliEn": "17,5",
+        "koliYukseklik": "12",
+        "paletSira": "18",
+        "paletYuk": "10",
+        "paletToplam": "180",
+        "rafOmru": "BOŞ"
+    },
+    {
+        "barkod": "8684254000324",
+        "sap": "402700216",
+        "mensei": "Türkiye",
+        "marka": "SHE",
+        "kategori": "ROLL ON",
+        "varyant": "Angel",
+        "urunSistemAdi": "SHE ANGEL ROLLON (W) 50ML ",
+        "gramaj": "50 ml",
+        "cinsiyet": "Kadın",
+        "urunSatisAdi": "She Angel Kadın Roll On 50 ml",
+        "koliIciAdet": "24",
+        "urunBoy": "4",
+        "urunEn": "4",
+        "urunYukseklik": "10,4",
+        "koliBrutKg": "1,97",
+        "adetNetKg": "0,072",
+        "koliBoy": "25",
+        "koliEn": "17,5",
+        "koliYukseklik": "18",
+        "paletSira": "18",
+        "paletYuk": "8",
+        "paletToplam": "144",
+        "rafOmru": "BOŞ"
+    },
+    {
+        "barkod": "8684254000423",
+        "sap": "400500341",
+        "mensei": "Türkiye",
+        "marka": "SHE",
+        "kategori": "EDT",
+        "varyant": "Angel",
+        "urunSistemAdi": "SHE ANGEL EDT (W) 5OML ",
+        "gramaj": "50 ml",
+        "cinsiyet": "Kadın",
+        "urunSatisAdi": "She Angel Kadın Edt Parfüm 50 ml",
+        "koliIciAdet": "12",
+        "urunBoy": "8",
+        "urunEn": "3,5",
+        "urunYukseklik": "16",
+        "koliBrutKg": "2,87",
+        "adetNetKg": "0,23",
+        "koliBoy": "25",
+        "koliEn": "16,5",
+        "koliYukseklik": "18",
+        "paletSira": "18",
+        "paletYuk": "8",
+        "paletToplam": "144",
+        "rafOmru": "BOŞ"
+    },
+    {
+        "barkod": "8684254000362",
+        "sap": "400500342",
+        "mensei": "Türkiye",
+        "marka": "SHE",
+        "kategori": "EDT",
+        "varyant": "Fun",
+        "urunSistemAdi": "SHE FUN EDT (W) 50ML ",
+        "gramaj": "50 ml",
+        "cinsiyet": "Kadın",
+        "urunSatisAdi": "She Fun Kadın Edt Parfüm 50 ml",
+        "koliIciAdet": "12",
+        "urunBoy": "8",
+        "urunEn": "3,5",
+        "urunYukseklik": "16",
+        "koliBrutKg": "2,87",
+        "adetNetKg": "0,23",
+        "koliBoy": "25",
+        "koliEn": "16,5",
+        "koliYukseklik": "18",
+        "paletSira": "18",
+        "paletYuk": "8",
+        "paletToplam": "144",
+        "rafOmru": "BOŞ"
+    },
+    {
+        "barkod": "8684254000393",
+        "sap": "400500343",
+        "mensei": "Türkiye",
+        "marka": "SHE",
+        "kategori": "EDT",
+        "varyant": "Sexy",
+        "urunSistemAdi": "SHE SEXY EDT (W) 50ML ",
+        "gramaj": "50 ml",
+        "cinsiyet": "Kadın",
+        "urunSatisAdi": "She Sexy Kadın Edt Parfüm 50 ml",
+        "koliIciAdet": "12",
+        "urunBoy": "8",
+        "urunEn": "3,5",
+        "urunYukseklik": "16",
+        "koliBrutKg": "2,87",
+        "adetNetKg": "0,23",
+        "koliBoy": "25",
+        "koliEn": "16,5",
+        "koliYukseklik": "18",
+        "paletSira": "18",
+        "paletYuk": "8",
+        "paletToplam": "144",
+        "rafOmru": "BOŞ"
+    },
+    {
+        "barkod": "8684254000416",
+        "sap": "400500340",
+        "mensei": "Türkiye",
+        "marka": "SHE",
+        "kategori": "EDT",
+        "varyant": "Clubber",
+        "urunSistemAdi": "SHE CLUBBER EDT (W) 50ML",
+        "gramaj": "50 ml",
+        "cinsiyet": "Kadın",
+        "urunSatisAdi": "She Clubberl Kadın Edt Parfüm 50 ml",
+        "koliIciAdet": "12",
+        "urunBoy": "8",
+        "urunEn": "3,5",
+        "urunYukseklik": "16",
+        "koliBrutKg": "2,87",
+        "adetNetKg": "0,23",
+        "koliBoy": "25",
+        "koliEn": "16,5",
+        "koliYukseklik": "18",
+        "paletSira": "18",
+        "paletYuk": "8",
+        "paletToplam": "144",
+        "rafOmru": "BOŞ"
+    },
+    {
+        "barkod": "8684254000386",
+        "sap": "400500344",
+        "mensei": "Türkiye",
+        "marka": "SHE",
+        "kategori": "EDT",
+        "varyant": "Cool",
+        "urunSistemAdi": "SHE COOL EDT (W) 50ML",
+        "gramaj": "50 ml",
+        "cinsiyet": "Kadın",
+        "urunSatisAdi": "She Cool Kadın Edt Parfüm 50 ml",
+        "koliIciAdet": "12",
+        "urunBoy": "8",
+        "urunEn": "3,5",
+        "urunYukseklik": "16",
+        "koliBrutKg": "2,87",
+        "adetNetKg": "0,23",
+        "koliBoy": "25",
+        "koliEn": "16,5",
+        "koliYukseklik": "18",
+        "paletSira": "18",
+        "paletYuk": "8",
+        "paletToplam": "144",
+        "rafOmru": "BOŞ"
+    },
+    {
+        "barkod": "8684254000379",
+        "sap": "400500345",
+        "mensei": "Türkiye",
+        "marka": "SHE",
+        "kategori": "EDT",
+        "varyant": "Love",
+        "urunSistemAdi": "SHE LOVE EDT (W) 50ML",
+        "gramaj": "50 ml",
+        "cinsiyet": "Kadın",
+        "urunSatisAdi": "She Love Kadın Edt Parfüm 50 ml",
+        "koliIciAdet": "12",
+        "urunBoy": "8",
+        "urunEn": "3,5",
+        "urunYukseklik": "16",
+        "koliBrutKg": "2,87",
+        "adetNetKg": "0,23",
+        "koliBoy": "25",
+        "koliEn": "16,5",
+        "koliYukseklik": "24,5",
+        "paletSira": "6",
+        "paletYuk": "6",
+        "paletToplam": "36",
+        "rafOmru": "BOŞ"
+    },
+    {
+        "barkod": "8684254000799",
+        "sap": "900004231",
+        "mensei": "Türkiye",
+        "marka": "SHE",
+        "kategori": "KOFRE",
+        "varyant": "Clubber",
+        "urunSistemAdi": "SHE CLUBBER KUTU KOFRE (W) EDT+DEO ",
+        "gramaj": "50 ml + 150 ml",
+        "cinsiyet": "Kadın",
+        "urunSatisAdi": "She Clubber Kadın Parfüm Seti ( Edt 50 ml & Deodorant 150 ml )",
+        "koliIciAdet": "12",
+        "urunBoy": "16",
+        "urunEn": "5,3",
+        "urunYukseklik": "21,8",
+        "koliBrutKg": "5,24",
+        "adetNetKg": "0,405",
+        "koliBoy": "36",
+        "koliEn": "35",
+        "koliYukseklik": "24,5",
+        "paletSira": "6",
+        "paletYuk": "6",
+        "paletToplam": "36",
+        "rafOmru": "BOŞ"
+    },
+    {
+        "barkod": "8684254000805",
+        "sap": "900004232",
+        "mensei": "Türkiye",
+        "marka": "SHE",
+        "kategori": "KOFRE",
+        "varyant": "Angel",
+        "urunSistemAdi": "SHE ANGEL KUTU KOFRE (W) EDT+DEO ",
+        "gramaj": "50 ml + 150 ml",
+        "cinsiyet": "Kadın",
+        "urunSatisAdi": "She Angel Kadın Parfüm Seti ( Edt 50 ml & Deodorant 150 ml )",
+        "koliIciAdet": "12",
+        "urunBoy": "16",
+        "urunEn": "5,3",
+        "urunYukseklik": "21,8",
+        "koliBrutKg": "5,24",
+        "adetNetKg": "0,405",
+        "koliBoy": "36",
+        "koliEn": "35",
+        "koliYukseklik": "24,5",
+        "paletSira": "6",
+        "paletYuk": "6",
+        "paletToplam": "36",
+        "rafOmru": "BOŞ"
+    },
+    {
+        "barkod": "8684254000768",
+        "sap": "900004235",
+        "mensei": "Türkiye",
+        "marka": "SHE",
+        "kategori": "KOFRE",
+        "varyant": "Cool",
+        "urunSistemAdi": "SHE COOL KUTU KOFRE W EDT+DEO",
+        "gramaj": "50 ml + 150 ml",
+        "cinsiyet": "Kadın",
+        "urunSatisAdi": "She Cool Kadın Parfüm Seti ( Edt 50 ml & Deodorant 150 ml )",
+        "koliIciAdet": "12",
+        "urunBoy": "16",
+        "urunEn": "5,3",
+        "urunYukseklik": "22",
+        "koliBrutKg": "5,24",
+        "adetNetKg": "0,405",
+        "koliBoy": "36",
+        "koliEn": "35",
+        "koliYukseklik": "24,5",
+        "paletSira": "6",
+        "paletYuk": "6",
+        "paletToplam": "36",
+        "rafOmru": "BOŞ"
+    },
+    {
+        "barkod": "8684254000775",
+        "sap": "900004234",
+        "mensei": "Türkiye",
+        "marka": "SHE",
+        "kategori": "KOFRE",
+        "varyant": "Sexy",
+        "urunSistemAdi": "SHE SEXY KUTU KOFRE (W) EDT+DEO ",
+        "gramaj": "50 ml + 150 ml",
+        "cinsiyet": "Kadın",
+        "urunSatisAdi": "She Sexy Kadın Parfüm Seti ( Edt 50 ml & Deodorant 150 ml )",
+        "koliIciAdet": "12",
+        "urunBoy": "16",
+        "urunEn": "5,3",
+        "urunYukseklik": "21,8",
+        "koliBrutKg": "5,24",
+        "adetNetKg": "0,405",
+        "koliBoy": "36",
+        "koliEn": "35",
+        "koliYukseklik": "24,5",
+        "paletSira": "6",
+        "paletYuk": "6",
+        "paletToplam": "36",
+        "rafOmru": "BOŞ"
+    },
+    {
+        "barkod": "8684254000751",
+        "sap": "900004236",
+        "mensei": "Türkiye",
+        "marka": "SHE",
+        "kategori": "KOFRE",
+        "varyant": "Love",
+        "urunSistemAdi": "SHE LOVE KUTU KOFRE (W) EDT+DEO",
+        "gramaj": "50 ml + 150 ml",
+        "cinsiyet": "Kadın",
+        "urunSatisAdi": "She Love Kadın Parfüm Seti ( Edt 50 ml & Deodorant 150 ml )",
+        "koliIciAdet": "12",
+        "urunBoy": "16",
+        "urunEn": "5,3",
+        "urunYukseklik": "22",
+        "koliBrutKg": "5,24",
+        "adetNetKg": "0,405",
+        "koliBoy": "36",
+        "koliEn": "35",
+        "koliYukseklik": "24,5",
+        "paletSira": "6",
+        "paletYuk": "6",
+        "paletToplam": "36",
+        "rafOmru": "BOŞ"
+    },
+    {
+        "barkod": "8684254000744",
+        "sap": "900004233",
+        "mensei": "Türkiye",
+        "marka": "SHE",
+        "kategori": "KOFRE",
+        "varyant": "Fun",
+        "urunSistemAdi": "SHE FUN KUTU KOFRE (W) EDT+DEO ",
+        "gramaj": "50 ml + 150 ml",
+        "cinsiyet": "Kadın",
+        "urunSatisAdi": "She Fun Kadın Parfüm Seti ( Edt 50 ml & Deodorant 150 ml )",
+        "koliIciAdet": "12",
+        "urunBoy": "16",
+        "urunEn": "5,3",
+        "urunYukseklik": "21,8",
+        "koliBrutKg": "5,24",
+        "adetNetKg": "0,405",
+        "koliBoy": "36",
+        "koliEn": "35",
+        "koliYukseklik": "20",
+        "paletSira": "16",
+        "paletYuk": "7",
+        "paletToplam": "112",
+        "rafOmru": "BOŞ"
+    },
+    {
+        "barkod": "8684254000188",
+        "sap": "402000596",
+        "mensei": "Türkiye",
+        "marka": "SHE",
+        "kategori": "DEO",
+        "varyant": "Cool",
+        "urunSistemAdi": "SHE COOL DEO (W) 150ML ",
+        "gramaj": "150 ml",
+        "cinsiyet": "Kadın",
+        "urunSatisAdi": "She Cool Kadın Deodorant 150 ml",
+        "koliIciAdet": "24",
+        "urunBoy": "4,491",
+        "urunEn": "4,491",
+        "urunYukseklik": "17,3",
+        "koliBrutKg": "3,15",
+        "adetNetKg": "0,125",
+        "koliBoy": "27,4",
+        "koliEn": "18,8",
+        "koliYukseklik": "20",
+        "paletSira": "16",
+        "paletYuk": "7",
+        "paletToplam": "112",
+        "rafOmru": "BOŞ"
+    },
+    {
+        "barkod": "8684254000171",
+        "sap": "402000597",
+        "mensei": "Türkiye",
+        "marka": "SHE",
+        "kategori": "DEO",
+        "varyant": "Love",
+        "urunSistemAdi": "SHE LOVE DEO (W) 150ML ",
+        "gramaj": "150 ml",
+        "cinsiyet": "Kadın",
+        "urunSatisAdi": "She Love Kadın Deodorant 150 ml",
+        "koliIciAdet": "24",
+        "urunBoy": "4,491",
+        "urunEn": "4,491",
+        "urunYukseklik": "17,3",
+        "koliBrutKg": "3,15",
+        "adetNetKg": "0,125",
+        "koliBoy": "27,4",
+        "koliEn": "18,8",
+        "koliYukseklik": "20",
+        "paletSira": "16",
+        "paletYuk": "7",
+        "paletToplam": "112",
+        "rafOmru": "BOŞ"
+    },
+    {
+        "barkod": "8684254000164",
+        "sap": "402000594",
+        "mensei": "Türkiye",
+        "marka": "SHE",
+        "kategori": "DEO",
+        "varyant": "Fun",
+        "urunSistemAdi": "SHE FUN DEO (W) 150ML",
+        "gramaj": "150 ml",
+        "cinsiyet": "Kadın",
+        "urunSatisAdi": "She Fun Kadın Deodorant 150 ml",
+        "koliIciAdet": "24",
+        "urunBoy": "4,491",
+        "urunEn": "4,491",
+        "urunYukseklik": "17,6",
+        "koliBrutKg": "3,16",
+        "adetNetKg": "0,125",
+        "koliBoy": "27,4",
+        "koliEn": "18,8",
+        "koliYukseklik": "20",
+        "paletSira": "16",
+        "paletYuk": "7",
+        "paletToplam": "112",
+        "rafOmru": "BOŞ"
+    },
+    {
+        "barkod": "8684254000225",
+        "sap": "402000593",
+        "mensei": "Türkiye",
+        "marka": "SHE",
+        "kategori": "DEO",
+        "varyant": "Angel",
+        "urunSistemAdi": "SHE ANGEL DEO (W) 150ML ",
+        "gramaj": "150 ml",
+        "cinsiyet": "Kadın",
+        "urunSatisAdi": "She Angel l Kadın Deodorant 150 ml",
+        "koliIciAdet": "24",
+        "urunBoy": "4,491",
+        "urunEn": "4,491",
+        "urunYukseklik": "17,3",
+        "koliBrutKg": "3,16",
+        "adetNetKg": "0,125",
+        "koliBoy": "27,4",
+        "koliEn": "18,8",
+        "koliYukseklik": "20",
+        "paletSira": "16",
+        "paletYuk": "7",
+        "paletToplam": "112",
+        "rafOmru": "BOŞ"
+    },
+    {
+        "barkod": "8684254000195",
+        "sap": "402000595",
+        "mensei": "Türkiye",
+        "marka": "SHE",
+        "kategori": "DEO",
+        "varyant": "Sexy",
+        "urunSistemAdi": "SHE SEXY DEO (W) 150ML",
+        "gramaj": "150 ml",
+        "cinsiyet": "Kadın",
+        "urunSatisAdi": "She Sexy  Kadın Deodorant 150 ml",
+        "koliIciAdet": "24",
+        "urunBoy": "4,491",
+        "urunEn": "4,491",
+        "urunYukseklik": "17,6",
+        "koliBrutKg": "3,16",
+        "adetNetKg": "0,125",
+        "koliBoy": "27,4",
+        "koliEn": "18,8",
+        "koliYukseklik": "20",
+        "paletSira": "16",
+        "paletYuk": "7",
+        "paletToplam": "112",
+        "rafOmru": "BOŞ"
+    },
+    {
+        "barkod": "8684254000218",
+        "sap": "402000592",
+        "mensei": "Türkiye",
+        "marka": "SHE",
+        "kategori": "DEO",
+        "varyant": "Clubber",
+        "urunSistemAdi": "SHE CLUBBER DEO (W)150ML ",
+        "gramaj": "150 ml",
+        "cinsiyet": "Kadın",
+        "urunSatisAdi": "She Clubber Kadın Deodorant 150 ml",
+        "koliIciAdet": "24",
+        "urunBoy": "4,491",
+        "urunEn": "4,491",
+        "urunYukseklik": "17,3",
+        "koliBrutKg": "3,16",
+        "adetNetKg": "0,125",
+        "koliBoy": "27,4",
+        "koliEn": "18,8",
+        "koliYukseklik": "15",
+        "paletSira": "16",
+        "paletYuk": "10",
+        "paletToplam": "160",
+        "rafOmru": "BOŞ"
+    },
+    {
+        "barkod": "8690973388643",
+        "sap": "405500130",
+        "mensei": "Türkiye",
+        "marka": "HUNCA",
+        "kategori": "KOLONYA",
+        "varyant": "Fig",
+        "urunSistemAdi": "HUNCA1957 KOLONYA  - FIG 120ML",
+        "gramaj": "120 ml",
+        "cinsiyet": "Unisex",
+        "urunSatisAdi": "Hunca1957 Fig Kolonya 120 ml",
+        "koliIciAdet": "12",
+        "urunBoy": "5,8",
+        "urunEn": "5,8",
+        "urunYukseklik": "12,7",
+        "koliBrutKg": "3,175",
+        "adetNetKg": "0,255",
+        "koliBoy": "26",
+        "koliEn": "19",
+        "koliYukseklik": "15",
+        "paletSira": "16",
+        "paletYuk": "10",
+        "paletToplam": "160",
+        "rafOmru": "BOŞ"
+    },
+    {
+        "barkod": "8690973388650",
+        "sap": "405500126",
+        "mensei": "Türkiye",
+        "marka": "HUNCA",
+        "kategori": "KOLONYA",
+        "varyant": "Oud",
+        "urunSistemAdi": "HUNCA1957 KOLONYA - OUD 120ML",
+        "gramaj": "120 ml",
+        "cinsiyet": "Unisex",
+        "urunSatisAdi": "Hunca1957 Oud Kolonya 120 ml",
+        "koliIciAdet": "12",
+        "urunBoy": "5,8",
+        "urunEn": "5,8",
+        "urunYukseklik": "12,7",
+        "koliBrutKg": "3,175",
+        "adetNetKg": "0,255",
+        "koliBoy": "26",
+        "koliEn": "19",
+        "koliYukseklik": "15",
+        "paletSira": "16",
+        "paletYuk": "10",
+        "paletToplam": "160",
+        "rafOmru": "BOŞ"
+    },
+    {
+        "barkod": "8690973388667",
+        "sap": "405500127",
+        "mensei": "Türkiye",
+        "marka": "HUNCA",
+        "kategori": "KOLONYA",
+        "varyant": "Dion",
+        "urunSistemAdi": "HUNCA1957 KOLONYA - DION 120ML",
+        "gramaj": "120 ml",
+        "cinsiyet": "Unisex",
+        "urunSatisAdi": "Hunca1957 Dion Kolonya 120 ml",
+        "koliIciAdet": "12",
+        "urunBoy": "5,8",
+        "urunEn": "5,8",
+        "urunYukseklik": "12,7",
+        "koliBrutKg": "3,175",
+        "adetNetKg": "0,255",
+        "koliBoy": "26",
+        "koliEn": "19",
+        "koliYukseklik": "20",
+        "paletSira": "16",
+        "paletYuk": "7",
+        "paletToplam": "112",
+        "rafOmru": "BOŞ"
+    },
+    {
+        "barkod": "8690973050533",
+        "sap": "402000270",
+        "mensei": "Türkiye",
+        "marka": "VİVA CAPPİO",
+        "kategori": "DEO",
+        "varyant": "Klasik",
+        "urunSistemAdi": "VIVA CAPPIO DEO (W) 150ML#",
+        "gramaj": "150 ml",
+        "cinsiyet": "Kadın",
+        "urunSatisAdi": "Viva Cappio Kadın Deodorant 150 ml",
+        "koliIciAdet": "24",
+        "urunBoy": "4,491",
+        "urunEn": "4,491",
+        "urunYukseklik": "17,6",
+        "koliBrutKg": "3,409",
+        "adetNetKg": "0,137",
+        "koliBoy": "27,4",
+        "koliEn": "18,8",
+        "koliYukseklik": "11,6",
+        "paletSira": "24",
+        "paletYuk": "10",
+        "paletToplam": "240",
+        "rafOmru": "BOŞ"
+    },
+    {
+        "barkod": "8690973050489",
+        "sap": "402700143",
+        "mensei": "Türkiye",
+        "marka": "VİVA CAPPİO",
+        "kategori": "ROLL ON",
+        "varyant": "Klasik",
+        "urunSistemAdi": "VIVA CAPPIO ROLLON (W) 50ML R17#",
+        "gramaj": "50 ml",
+        "cinsiyet": "Kadın",
+        "urunSatisAdi": "Viva Cappio Kadın Roll On 50 ml",
+        "koliIciAdet": "12",
+        "urunBoy": "4,7",
+        "urunEn": "4,7",
+        "urunYukseklik": "9,5",
+        "koliBrutKg": "2,02",
+        "adetNetKg": "0,165",
+        "koliBoy": "19,3",
+        "koliEn": "15,2",
+        "koliYukseklik": "13",
+        "paletSira": "18",
+        "paletYuk": "11",
+        "paletToplam": "198",
+        "rafOmru": "BOŞ"
+    },
+    {
+        "barkod": "8690973040015",
+        "sap": "400500334",
+        "mensei": "Türkiye",
+        "marka": "VİVA CAPPİO",
+        "kategori": "EDT",
+        "varyant": "Klasik",
+        "urunSistemAdi": "VIVA CAPPIO EDT (W) 60ML R22#",
+        "gramaj": "60 ml",
+        "cinsiyet": "Kadın",
+        "urunSatisAdi": "Viva Cappio Kadın Edt Parfüm 60 ml",
+        "koliIciAdet": "12",
+        "urunBoy": "5,887",
+        "urunEn": "5,917",
+        "urunYukseklik": "11,681",
+        "koliBrutKg": "2,295",
+        "adetNetKg": "0,185",
+        "koliBoy": "24,5",
+        "koliEn": "20",
+        "koliYukseklik": "24",
+        "paletSira": "6",
+        "paletYuk": "6",
+        "paletToplam": "36",
+        "rafOmru": "BOŞ"
+    },
+    {
+        "barkod": "8690973040848",
+        "sap": "900004181",
+        "mensei": "Türkiye",
+        "marka": "VİVA CAPPİO",
+        "kategori": "KOFRE",
+        "varyant": "Klasik",
+        "urunSistemAdi": "VIVA CAPPIO KUTU KOFRE (W) EDT+DEO R22#",
+        "gramaj": "60 ml + 150 ml",
+        "cinsiyet": "Kadın",
+        "urunSatisAdi": "Viva Cappio Kadın Parfüm Seti ( Edt 60 ml &  Deodorant 150 ml )",
+        "koliIciAdet": "12",
+        "urunBoy": "15,7",
+        "urunEn": "5,7",
+        "urunYukseklik": "21,48",
+        "koliBrutKg": "4,71",
+        "adetNetKg": "0,36",
+        "koliBoy": "35,5",
+        "koliEn": "35",
+        "koliYukseklik": "20",
+        "paletSira": "16",
+        "paletYuk": "7",
+        "paletToplam": "112",
+        "rafOmru": "BOŞ"
+    },
+    {
+        "barkod": "8690973381552",
+        "sap": "402000410",
+        "mensei": "Türkiye",
+        "marka": "CARMINELLA",
+        "kategori": "DEO",
+        "varyant": "Love",
+        "urunSistemAdi": "CARMINELLA LOVE DEO(W)150ML#",
+        "gramaj": "150 ml",
+        "cinsiyet": "Kadın",
+        "urunSatisAdi": "Carminella Love Kadın Deodorant 150 ml",
+        "koliIciAdet": "24",
+        "urunBoy": "4,491",
+        "urunEn": "4,491",
+        "urunYukseklik": "17,6",
+        "koliBrutKg": "3,115",
+        "adetNetKg": "0,125",
+        "koliBoy": "27,4",
+        "koliEn": "18,8",
+        "koliYukseklik": "24,5",
+        "paletSira": "6",
+        "paletYuk": "6",
+        "paletToplam": "36",
+        "rafOmru": "BOŞ"
+    },
+    {
+        "barkod": "8690973371348",
+        "sap": "900003805",
+        "mensei": "Türkiye",
+        "marka": "CARMINELLA",
+        "kategori": "KOFRE",
+        "varyant": "Klasik",
+        "urunSistemAdi": "CARMINELLA KUTU KOFRE (W) EDT+DEO#",
+        "gramaj": "100 ml + 150 ml",
+        "cinsiyet": "Kadın",
+        "urunSatisAdi": "Carminella Classic Kadın Parfüm Seti ( Edt 100 ml & Deodorant 150 ml )",
+        "koliIciAdet": "12",
+        "urunBoy": "15,5",
+        "urunEn": "5,5",
+        "urunYukseklik": "22",
+        "koliBrutKg": "6,235",
+        "adetNetKg": "0,485",
+        "koliBoy": "35,5",
+        "koliEn": "35",
+        "koliYukseklik": "24,5",
+        "paletSira": "6",
+        "paletYuk": "6",
+        "paletToplam": "36",
+        "rafOmru": "BOŞ"
+    },
+    {
+        "barkod": "8690973381576",
+        "sap": "900003910",
+        "mensei": "Türkiye",
+        "marka": "CARMINELLA",
+        "kategori": "KOFRE",
+        "varyant": "Love",
+        "urunSistemAdi": "CARMINELLA LOVE KOFRE(W)EDT+DEO#",
+        "gramaj": "100 ml + 150 ml",
+        "cinsiyet": "Kadın",
+        "urunSatisAdi": "Carminella Love Kadın Parfüm Seti ( Edt 100 ml & Deodorant 150 ml )",
+        "koliIciAdet": "12",
+        "urunBoy": "15,5",
+        "urunEn": "5,5",
+        "urunYukseklik": "22",
+        "koliBrutKg": "6,235",
+        "adetNetKg": "0,485",
+        "koliBoy": "35,5",
+        "koliEn": "35",
+        "koliYukseklik": "20",
+        "paletSira": "16",
+        "paletYuk": "7",
+        "paletToplam": "112",
+        "rafOmru": "BOŞ"
+    },
+    {
+        "barkod": "8690973050229",
+        "sap": "402000275",
+        "mensei": "Türkiye",
+        "marka": "CARMINELLA",
+        "kategori": "DEO",
+        "varyant": "Klasik",
+        "urunSistemAdi": "CARMINELLA DEO (W) 150ML#",
+        "gramaj": "150 ml",
+        "cinsiyet": "Kadın",
+        "urunSatisAdi": "Carminella Kadın Deodorant 150 ml",
+        "koliIciAdet": "24",
+        "urunBoy": "4,491",
+        "urunEn": "4,491",
+        "urunYukseklik": "17,6",
+        "koliBrutKg": "3,115",
+        "adetNetKg": "0,125",
+        "koliBoy": "27,4",
+        "koliEn": "18,8",
+        "koliYukseklik": "14",
+        "paletSira": "13",
+        "paletYuk": "10",
+        "paletToplam": "130",
+        "rafOmru": "BOŞ"
+    },
+    {
+        "barkod": "8690973040237",
+        "sap": "400500205",
+        "mensei": "Türkiye",
+        "marka": "CARMINELLA",
+        "kategori": "EDT",
+        "varyant": "Klasik",
+        "urunSistemAdi": "CARMINELLA EDT (W) 100 ML #",
+        "gramaj": "100 ml",
+        "cinsiyet": "Kadın",
+        "urunSatisAdi": "Carminella Classic Kadın Edt Parfüm 100 ml",
+        "koliIciAdet": "12",
+        "urunBoy": "9,5",
+        "urunEn": "5,3",
+        "urunYukseklik": "12,5",
+        "koliBrutKg": "4,02",
+        "adetNetKg": "0,32",
+        "koliBoy": "29,5",
+        "koliEn": "23,6",
+        "koliYukseklik": "14",
+        "paletSira": "13",
+        "paletYuk": "10",
+        "paletToplam": "130",
+        "rafOmru": "BOŞ"
+    },
+    {
+        "barkod": "8690973381514",
+        "sap": "400500258",
+        "mensei": "Türkiye",
+        "marka": "CARMINELLA",
+        "kategori": "EDT",
+        "varyant": "Love",
+        "urunSistemAdi": "CARMINELLA EDT LOVE (W) 100 ML #",
+        "gramaj": "100 ml",
+        "cinsiyet": "Kadın",
+        "urunSatisAdi": "Carminella Love Kadın Edt Pardüm 100 ml",
+        "koliIciAdet": "12",
+        "urunBoy": "9,5",
+        "urunEn": "5,3",
+        "urunYukseklik": "12,5",
+        "koliBrutKg": "4,005",
+        "adetNetKg": "0,32",
+        "koliBoy": "29,5",
+        "koliEn": "23,6",
+        "koliYukseklik": "14",
+        "paletSira": "14",
+        "paletYuk": "10",
+        "paletToplam": "140",
+        "rafOmru": "BOŞ"
+    },
+    {
+        "barkod": "8690973040053",
+        "sap": "400500333",
+        "mensei": "Türkiye",
+        "marka": "IVRINDI",
+        "kategori": "EDT",
+        "varyant": "Klasik",
+        "urunSistemAdi": "IVRINDI EDT (W) 55ML#",
+        "gramaj": "55 ml",
+        "cinsiyet": "Kadın",
+        "urunSatisAdi": "İvrindi Classic Kadın Edt Parfüm 55 ml",
+        "koliIciAdet": "12",
+        "urunBoy": "8,7",
+        "urunEn": "5,3",
+        "urunYukseklik": "12,5",
+        "koliBrutKg": "2,66",
+        "adetNetKg": "0,21",
+        "koliBoy": "27",
+        "koliEn": "23",
+        "koliYukseklik": "20",
+        "paletSira": "16",
+        "paletYuk": "7",
+        "paletToplam": "112",
+        "rafOmru": "BOŞ"
+    },
+    {
+        "barkod": "8690973050557",
+        "sap": "402000269",
+        "mensei": "Türkiye",
+        "marka": "IVRINDI",
+        "kategori": "DEO",
+        "varyant": "Klasik",
+        "urunSistemAdi": "IVRINDI DEO (W) 150ML#",
+        "gramaj": "150 ml",
+        "cinsiyet": "Kadın",
+        "urunSatisAdi": "İvrindi Classic Kadın Deodorant 150 ml",
+        "koliIciAdet": "24",
+        "urunBoy": "4,491",
+        "urunEn": "4,491",
+        "urunYukseklik": "17,6",
+        "koliBrutKg": "3,409",
+        "adetNetKg": "0,137",
+        "koliBoy": "27,4",
+        "koliEn": "18,8",
+        "koliYukseklik": "23",
+        "paletSira": "6",
+        "paletYuk": "6",
+        "paletToplam": "36",
+        "rafOmru": "BOŞ"
+    },
+    {
+        "barkod": "8690973040879",
+        "sap": "900004180",
+        "mensei": "Türkiye",
+        "marka": "IVRINDI",
+        "kategori": "KOFRE",
+        "varyant": "Klasik",
+        "urunSistemAdi": "IVRINDI KUTU KOFRE (W) EDT+DEO R22#",
+        "gramaj": "55 ml + 150 ml",
+        "cinsiyet": "Kadın",
+        "urunSatisAdi": "İvrindi Classic Kadın Parfüm Seti ( Edt 55 ml & Deodorant 150 ml )",
+        "koliIciAdet": "12",
+        "urunBoy": "16",
+        "urunEn": "5,7",
+        "urunYukseklik": "21",
+        "koliBrutKg": "5,62",
+        "adetNetKg": "0,42",
+        "koliBoy": "35,5",
+        "koliEn": "35",
+        "koliYukseklik": "25",
+        "paletSira": "6",
+        "paletYuk": "6",
+        "paletToplam": "36",
+        "rafOmru": "BOŞ"
+    },
+    {
+        "barkod": "8690973028853",
+        "sap": "900004191",
+        "mensei": "Türkiye",
+        "marka": "EXTORY",
+        "kategori": "KOFRE",
+        "varyant": "Cobalt",
+        "urunSistemAdi": "EXTORY COBALT KOFRE MEN EDT+DEO R22#",
+        "gramaj": "100 ml + 150 ml",
+        "cinsiyet": "Erkek ",
+        "urunSatisAdi": "Extory Cobalt Erkek Parfüm Seti ( Edt 100 ml & 150 ml Deodorant )",
+        "koliIciAdet": "12",
+        "urunBoy": "15,4",
+        "urunEn": "5,2",
+        "urunYukseklik": "22",
+        "koliBrutKg": "6,52",
+        "adetNetKg": "0,51",
+        "koliBoy": "36",
+        "koliEn": "34,5",
+        "koliYukseklik": "25",
+        "paletSira": "6",
+        "paletYuk": "6",
+        "paletToplam": "36",
+        "rafOmru": "BOŞ"
+    },
+    {
+        "barkod": "8690973028846",
+        "sap": "900004190",
+        "mensei": "Türkiye",
+        "marka": "EXTORY",
+        "kategori": "KOFRE",
+        "varyant": "Ocra",
+        "urunSistemAdi": "EXTORY OCRA KOFRE MEN EDT+DEO R22#",
+        "gramaj": "100 ml + 150 ml",
+        "cinsiyet": "Erkek ",
+        "urunSatisAdi": "Extory Ocra Erkek Parfüm Seti ( Edt 100 ml & 150 ml Deodorant )",
+        "koliIciAdet": "12",
+        "urunBoy": "15,4",
+        "urunEn": "5,2",
+        "urunYukseklik": "22",
+        "koliBrutKg": "6,52",
+        "adetNetKg": "0,51",
+        "koliBoy": "36",
+        "koliEn": "34,5",
+        "koliYukseklik": "24",
+        "paletSira": "6",
+        "paletYuk": "6",
+        "paletToplam": "36",
+        "rafOmru": "BOŞ"
+    },
+    {
+        "barkod": "8690973028778",
+        "sap": "900003947",
+        "mensei": "Türkiye",
+        "marka": "EQUAL",
+        "kategori": "KOFRE",
+        "varyant": "Klasik",
+        "urunSistemAdi": "EQUAL KOFRE MEN EDT 75 ML+DEO PEN R11#",
+        "gramaj": "75 ml + 150 ml",
+        "cinsiyet": "Erkek ",
+        "urunSatisAdi": "Equal Erkek Parfüm Seti ( Edt 75 ml & Deodorant 150 ml )",
+        "koliIciAdet": "12",
+        "urunBoy": "16",
+        "urunEn": "5,5",
+        "urunYukseklik": "22",
+        "koliBrutKg": "5,785",
+        "adetNetKg": "0,455",
+        "koliBoy": "35,5",
+        "koliEn": "35",
+        "koliYukseklik": "24",
+        "paletSira": "6",
+        "paletYuk": "6",
+        "paletToplam": "36",
+        "rafOmru": "BOŞ"
+    },
+    {
+        "barkod": "8690973028723",
+        "sap": "900003948",
+        "mensei": "Türkiye",
+        "marka": "EQUAL",
+        "kategori": "KOFRE",
+        "varyant": "Klasik",
+        "urunSistemAdi": "EQUAL KOFRE WOMEN EDT 75 ML+DEO PEN R11#",
+        "gramaj": "75 ml + 150 ml",
+        "cinsiyet": "Kadın",
+        "urunSatisAdi": "Equal Kadın Parfüm Seti ( Edt 75 ml & Deodorant 150 ml )",
+        "koliIciAdet": "12",
+        "urunBoy": "16",
+        "urunEn": "5,5",
+        "urunYukseklik": "22",
+        "koliBrutKg": "5,785",
+        "adetNetKg": "0,455",
+        "koliBoy": "35,5",
+        "koliEn": "35",
+        "koliYukseklik": "12",
+        "paletSira": "18",
+        "paletYuk": "10",
+        "paletToplam": "180",
+        "rafOmru": "BOŞ"
+    },
+    {
+        "barkod": "8690973507839",
+        "sap": "402700207",
+        "mensei": "Türkiye",
+        "marka": "EQUAL",
+        "kategori": "ROLL ON",
+        "varyant": "Klasik",
+        "urunSistemAdi": "EQUAL ROLLON (M) 50ML R23#",
+        "gramaj": "50 ml",
+        "cinsiyet": "Erkek ",
+        "urunSatisAdi": "Equal Classic Erkek Roll On 50 ml",
+        "koliIciAdet": "24",
+        "urunBoy": "4",
+        "urunEn": "4",
+        "urunYukseklik": "10,4",
+        "koliBrutKg": "2,101",
+        "adetNetKg": "0,08375",
+        "koliBoy": "25",
+        "koliEn": "17,5",
+        "koliYukseklik": "12",
+        "paletSira": "18",
+        "paletYuk": "10",
+        "paletToplam": "180",
+        "rafOmru": "BOŞ"
+    },
+    {
+        "barkod": "8690973507846",
+        "sap": "402700208",
+        "mensei": "Türkiye",
+        "marka": "EQUAL",
+        "kategori": "ROLL ON",
+        "varyant": "Klasik",
+        "urunSistemAdi": "EQUAL CLASSIC ROLL ON (W) 50ML R23#",
+        "gramaj": "50 ml",
+        "cinsiyet": "Kadın",
+        "urunSatisAdi": "Equal Classic Kadın Roll On 50 ml",
+        "koliIciAdet": "24",
+        "urunBoy": "4",
+        "urunEn": "4",
+        "urunYukseklik": "10,4",
+        "koliBrutKg": "2,101",
+        "adetNetKg": "0,08375",
+        "koliBoy": "25",
+        "koliEn": "17,5",
+        "koliYukseklik": "20",
+        "paletSira": "16",
+        "paletYuk": "7",
+        "paletToplam": "112",
+        "rafOmru": "BOŞ"
+    },
+    {
+        "barkod": "8690973050212",
+        "sap": "402000272",
+        "mensei": "Türkiye",
+        "marka": "EQUAL",
+        "kategori": "DEO",
+        "varyant": "Klasik",
+        "urunSistemAdi": "EQUAL DEO (W) 150ML#",
+        "gramaj": "150 ml",
+        "cinsiyet": "Kadın",
+        "urunSatisAdi": "Equal Classic Kadın Deodotant 150 ml",
+        "koliIciAdet": "24",
+        "urunBoy": "4,491",
+        "urunEn": "4,491",
+        "urunYukseklik": "17,6",
+        "koliBrutKg": "3,115",
+        "adetNetKg": "0,125",
+        "koliBoy": "27,4",
+        "koliEn": "18,8",
+        "koliYukseklik": "20",
+        "paletSira": "16",
+        "paletYuk": "7",
+        "paletToplam": "112",
+        "rafOmru": "BOŞ"
+    },
+    {
+        "barkod": "8690973030252",
+        "sap": "401500108",
+        "mensei": "Türkiye",
+        "marka": "EQUAL",
+        "kategori": "DEO",
+        "varyant": "Klasik",
+        "urunSistemAdi": "EQUAL DEO (M) 150ML#",
+        "gramaj": "150 ml",
+        "cinsiyet": "Erkek ",
+        "urunSatisAdi": "Equal Classic Erkek Deodotant 150 ml",
+        "koliIciAdet": "24",
+        "urunBoy": "4,491",
+        "urunEn": "4,491",
+        "urunYukseklik": "17,6",
+        "koliBrutKg": "3,115",
+        "adetNetKg": "0,125",
+        "koliBoy": "27,4",
+        "koliEn": "18,8",
+        "koliYukseklik": "12",
+        "paletSira": "18",
+        "paletYuk": "10",
+        "paletToplam": "180",
+        "rafOmru": "BOŞ"
+    },
+    {
+        "barkod": "8690973507822",
+        "sap": "402700200",
+        "mensei": "Türkiye",
+        "marka": "CALDION",
+        "kategori": "ROLL ON",
+        "varyant": "Klasik",
+        "urunSistemAdi": "CALDION ROLLON (M) 50ML R23#",
+        "gramaj": "50 ml",
+        "cinsiyet": "Erkek ",
+        "urunSatisAdi": "Caldion Erkek Roll On 50 ml",
+        "koliIciAdet": "24",
+        "urunBoy": "4",
+        "urunEn": "4",
+        "urunYukseklik": "10,4",
+        "koliBrutKg": "2,101",
+        "adetNetKg": "0,08375",
+        "koliBoy": "25",
+        "koliEn": "17,5",
+        "koliYukseklik": "12",
+        "paletSira": "18",
+        "paletYuk": "10",
+        "paletToplam": "180",
+        "rafOmru": "BOŞ"
+    },
+    {
+        "barkod": "8690973507815",
+        "sap": "402700201",
+        "mensei": "Türkiye",
+        "marka": "CALDION",
+        "kategori": "ROLL ON",
+        "varyant": "Klasik",
+        "urunSistemAdi": "CALDION ROLLON (W) 50ML R23#",
+        "gramaj": "50 ml",
+        "cinsiyet": "Kadın",
+        "urunSatisAdi": "Caldion KadınRoll On 50 ml",
+        "koliIciAdet": "24",
+        "urunBoy": "4",
+        "urunEn": "4",
+        "urunYukseklik": "10,4",
+        "koliBrutKg": "2,101",
+        "adetNetKg": "0,08375",
+        "koliBoy": "25",
+        "koliEn": "17,5",
+        "koliYukseklik": "24",
+        "paletSira": "6",
+        "paletYuk": "6",
+        "paletToplam": "36",
+        "rafOmru": "BOŞ"
+    },
+    {
+        "barkod": "8690973027436",
+        "sap": "900003788",
+        "mensei": "Türkiye",
+        "marka": "CALDION",
+        "kategori": "KOFRE",
+        "varyant": "Klasik",
+        "urunSistemAdi": "CALDION KUTU KOFRE (M) 50EDT+DEO#",
+        "gramaj": "50 ml + 150 ml",
+        "cinsiyet": "Erkek ",
+        "urunSatisAdi": "Caldion Erkek Parfüm Seti ( Edt 50 ml & Deodorant 150 ml )",
+        "koliIciAdet": "12",
+        "urunBoy": "15,5",
+        "urunEn": "5,2",
+        "urunYukseklik": "22",
+        "koliBrutKg": "4,355",
+        "adetNetKg": "0,325",
+        "koliBoy": "35,5",
+        "koliEn": "34,7",
+        "koliYukseklik": "23,8",
+        "paletSira": "6",
+        "paletYuk": "6",
+        "paletToplam": "36",
+        "rafOmru": "BOŞ"
+    },
+    {
+        "barkod": "8690973028044",
+        "sap": "900003944",
+        "mensei": "Türkiye",
+        "marka": "CALDION",
+        "kategori": "KOFRE",
+        "varyant": "Klasik",
+        "urunSistemAdi": "CALDION KOFRE (W)EDT 100ML+DEO R09 PEN#8",
+        "gramaj": "100 ml + 150 ml",
+        "cinsiyet": "Kadın",
+        "urunSatisAdi": "Caldion Kadın Parfüm Seti ( Edt 100 ml & Deodorant 150 ml )",
+        "koliIciAdet": "12",
+        "urunBoy": "15,3",
+        "urunEn": "5,25",
+        "urunYukseklik": "22",
+        "koliBrutKg": "5,42",
+        "adetNetKg": "0,42",
+        "koliBoy": "35,3",
+        "koliEn": "34,5",
+        "koliYukseklik": "24,5",
+        "paletSira": "6",
+        "paletYuk": "6",
+        "paletToplam": "36",
+        "rafOmru": "BOŞ"
+    },
+    {
+        "barkod": "8690973028075",
+        "sap": "900003792",
+        "mensei": "Türkiye",
+        "marka": "CALDION",
+        "kategori": "KOFRE",
+        "varyant": "Night",
+        "urunSistemAdi": "CALDION NIGHT KUTU KOFRE (M) EDT+DEO#",
+        "gramaj": "90 ml + 150 ml",
+        "cinsiyet": "Erkek ",
+        "urunSatisAdi": "Caldion Night Erkek Parfüm Seti ( Edt 100 ml & Deodorant 150 ml )",
+        "koliIciAdet": "12",
+        "urunBoy": "15,5",
+        "urunEn": "5,4",
+        "urunYukseklik": "22,2",
+        "koliBrutKg": "5,465",
+        "adetNetKg": "0,42",
+        "koliBoy": "35,5",
+        "koliEn": "35,2",
+        "koliYukseklik": "24",
+        "paletSira": "6",
+        "paletYuk": "6",
+        "paletToplam": "36",
+        "rafOmru": "BOŞ"
+    },
+    {
+        "barkod": "8690973027429",
+        "sap": "900003789",
+        "mensei": "Türkiye",
+        "marka": "CALDION",
+        "kategori": "KOFRE",
+        "varyant": "Klasik",
+        "urunSistemAdi": "CALDION KUTU KOFRE (W) 50EDT+DEO#",
+        "gramaj": "90 ml + 150 ml",
+        "cinsiyet": "Kadın",
+        "urunSatisAdi": "Caldion Kadın Parfüm Seti ( Edt 50 ml & Deodorant 150 ml )",
+        "koliIciAdet": "12",
+        "urunBoy": "15,5",
+        "urunEn": "5,2",
+        "urunYukseklik": "22",
+        "koliBrutKg": "4,355",
+        "adetNetKg": "0,325",
+        "koliBoy": "35,5",
+        "koliEn": "34,7",
+        "koliYukseklik": "24,5",
+        "paletSira": "6",
+        "paletYuk": "6",
+        "paletToplam": "36",
+        "rafOmru": "BOŞ"
+    },
+    {
+        "barkod": "8690973028082",
+        "sap": "900003793",
+        "mensei": "Türkiye",
+        "marka": "CALDION",
+        "kategori": "KOFRE",
+        "varyant": "Night",
+        "urunSistemAdi": "CALDION NIGHT KUTU KOFRE (W) EDT+DEO#",
+        "gramaj": "90 ml + 150 ml",
+        "cinsiyet": "Kadın",
+        "urunSatisAdi": "Caldion Night Kadın Parfüm Seti ( Edt 100 ml & Deodorant 150 ml )",
+        "koliIciAdet": "12",
+        "urunBoy": "15,5",
+        "urunEn": "5,4",
+        "urunYukseklik": "22,2",
+        "koliBrutKg": "5,465",
+        "adetNetKg": "0,42",
+        "koliBoy": "35,5",
+        "koliEn": "35,2",
+        "koliYukseklik": "23,8",
+        "paletSira": "6",
+        "paletYuk": "6",
+        "paletToplam": "36",
+        "rafOmru": "BOŞ"
+    },
+    {
+        "barkod": "8690973028037",
+        "sap": "900003945",
+        "mensei": "Türkiye",
+        "marka": "CALDION",
+        "kategori": "KOFRE",
+        "varyant": "Klasik",
+        "urunSistemAdi": "CALDION KOFRE (M)EDT 100ML+DEO R09 PEN#",
+        "gramaj": "100 ml + 150 ml",
+        "cinsiyet": "Erkek ",
+        "urunSatisAdi": "Caldion Erkek Parfüm Seti ( Edt 100 ml & Deodorant 150 ml )",
+        "koliIciAdet": "12",
+        "urunBoy": "15,3",
+        "urunEn": "5,251",
+        "urunYukseklik": "22",
+        "koliBrutKg": "5,42",
+        "adetNetKg": "0,42",
+        "koliBoy": "35,3",
+        "koliEn": "34,5",
+        "koliYukseklik": "18,5",
+        "paletSira": "10",
+        "paletYuk": "8",
+        "paletToplam": "80",
+        "rafOmru": "BOŞ"
+    },
+    {
+        "barkod": "8690973020147",
+        "sap": "400000151",
+        "mensei": "Türkiye",
+        "marka": "CALDION",
+        "kategori": "EDT",
+        "varyant": "Klasik",
+        "urunSistemAdi": "CALDION  EDT (M) 100ML #",
+        "gramaj": "100 ml",
+        "cinsiyet": "Erkek ",
+        "urunSatisAdi": "Caldion Erkek Edt Parfüm 100 ml",
+        "koliIciAdet": "12",
+        "urunBoy": "7,6",
+        "urunEn": "7,6",
+        "urunYukseklik": "16,5",
+        "koliBrutKg": "4,115",
+        "adetNetKg": "0,325",
+        "koliBoy": "31,5",
+        "koliEn": "24,5",
+        "koliYukseklik": "18,5",
+        "paletSira": "10",
+        "paletYuk": "8",
+        "paletToplam": "80",
+        "rafOmru": "BOŞ"
+    },
+    {
+        "barkod": "8690973020376",
+        "sap": "400000152",
+        "mensei": "Türkiye",
+        "marka": "CALDION",
+        "kategori": "EDT",
+        "varyant": "Night",
+        "urunSistemAdi": "CALDION NIGHT EDT (M) 100ML #",
+        "gramaj": "100 ml",
+        "cinsiyet": "Erkek ",
+        "urunSatisAdi": "Caldion Night Erkek Edt Parfüm 100 ml",
+        "koliIciAdet": "12",
+        "urunBoy": "7,6",
+        "urunEn": "7,6",
+        "urunYukseklik": "16,5",
+        "koliBrutKg": "4,265",
+        "adetNetKg": "0,33",
+        "koliBoy": "31,5",
+        "koliEn": "24,5",
+        "koliYukseklik": "18,5",
+        "paletSira": "10",
+        "paletYuk": "8",
+        "paletToplam": "80",
+        "rafOmru": "BOŞ"
+    },
+    {
+        "barkod": "8690973040381",
+        "sap": "400500187",
+        "mensei": "Türkiye",
+        "marka": "CALDION",
+        "kategori": "EDT",
+        "varyant": "Night",
+        "urunSistemAdi": "CALDION NIGHT EDT (W) 100ML #",
+        "gramaj": "100 ml",
+        "cinsiyet": "Kadın",
+        "urunSatisAdi": "Caldion Night Kadın Edt Parfüm 100 ml",
+        "koliIciAdet": "12",
+        "urunBoy": "7,6",
+        "urunEn": "7,6",
+        "urunYukseklik": "16,5",
+        "koliBrutKg": "4,265",
+        "adetNetKg": "0,33",
+        "koliBoy": "31,5",
+        "koliEn": "24,5",
+        "koliYukseklik": "18,5",
+        "paletSira": "10",
+        "paletYuk": "8",
+        "paletToplam": "80",
+        "rafOmru": "BOŞ"
+    },
+    {
+        "barkod": "8690973040107",
+        "sap": "400500186",
+        "mensei": "Türkiye",
+        "marka": "CALDION",
+        "kategori": "EDT",
+        "varyant": "Klasik",
+        "urunSistemAdi": "CALDION  EDT (W) 100ML #",
+        "gramaj": "100 ml",
+        "cinsiyet": "Kadın",
+        "urunSatisAdi": "Caldion Kadın Edt Parfüm 100 ml",
+        "koliIciAdet": "12",
+        "urunBoy": "7,6",
+        "urunEn": "7,6",
+        "urunYukseklik": "16,5",
+        "koliBrutKg": "4,115",
+        "adetNetKg": "0,325",
+        "koliBoy": "31,5",
+        "koliEn": "24,5",
+        "koliYukseklik": "20",
+        "paletSira": "16",
+        "paletYuk": "7",
+        "paletToplam": "112",
+        "rafOmru": "BOŞ"
+    },
+    {
+        "barkod": "8690973050519",
+        "sap": "402000265",
+        "mensei": "Türkiye",
+        "marka": "CALDION",
+        "kategori": "DEO",
+        "varyant": "Klasik",
+        "urunSistemAdi": "CALDION DEO (W) 150ML#",
+        "gramaj": "150 ml",
+        "cinsiyet": "Kadın",
+        "urunSatisAdi": "Caldion Kadın Deodorant 150 ml",
+        "koliIciAdet": "24",
+        "urunBoy": "4,491",
+        "urunEn": "4,491",
+        "urunYukseklik": "17,6",
+        "koliBrutKg": "3,135",
+        "adetNetKg": "0,12",
+        "koliBoy": "27,4",
+        "koliEn": "18,8",
+        "koliYukseklik": "20",
+        "paletSira": "16",
+        "paletYuk": "7",
+        "paletToplam": "112",
+        "rafOmru": "BOŞ"
+    },
+    {
+        "barkod": "8690973030412",
+        "sap": "401500100",
+        "mensei": "Türkiye",
+        "marka": "CALDION",
+        "kategori": "DEO",
+        "varyant": "Klasik",
+        "urunSistemAdi": "CALDION DEO (M) 150ML#",
+        "gramaj": "150 ml",
+        "cinsiyet": "Erkek ",
+        "urunSatisAdi": "Caldion Erkek Deodorant 150 ml",
+        "koliIciAdet": "24",
+        "urunBoy": "4,491",
+        "urunEn": "4,491",
+        "urunYukseklik": "17,6",
+        "koliBrutKg": "3,115",
+        "adetNetKg": "0,125",
+        "koliBoy": "27,4",
+        "koliEn": "18,8",
+        "koliYukseklik": "20",
+        "paletSira": "16",
+        "paletYuk": "7",
+        "paletToplam": "112",
+        "rafOmru": "BOŞ"
+    },
+    {
+        "barkod": "8690973030481",
+        "sap": "401500101",
+        "mensei": "Türkiye",
+        "marka": "CALDION",
+        "kategori": "DEO",
+        "varyant": "Night",
+        "urunSistemAdi": "CALDION NIGHT DEO (M) 150ML#",
+        "gramaj": "150 ml",
+        "cinsiyet": "Erkek ",
+        "urunSatisAdi": "Caldion Night Erkek Deodorant 150 ml",
+        "koliIciAdet": "24",
+        "urunBoy": "4,491",
+        "urunEn": "4,491",
+        "urunYukseklik": "17,6",
+        "koliBrutKg": "3,115",
+        "adetNetKg": "0,125",
+        "koliBoy": "27,4",
+        "koliEn": "18,8",
+        "koliYukseklik": "20",
+        "paletSira": "16",
+        "paletYuk": "7",
+        "paletToplam": "112",
+        "rafOmru": "BOŞ"
+    },
+    {
+        "barkod": "8690973050656",
+        "sap": "402000266",
+        "mensei": "Türkiye",
+        "marka": "CALDION",
+        "kategori": "DEO",
+        "varyant": "Night",
+        "urunSistemAdi": "CALDION NIGHT DEO (W) 150ML#",
+        "gramaj": "150 ml",
+        "cinsiyet": "Kadın",
+        "urunSatisAdi": "Caldion Night Kadın Deodorant 150 ml",
+        "koliIciAdet": "24",
+        "urunBoy": "4,491",
+        "urunEn": "4,491",
+        "urunYukseklik": "17,6",
+        "koliBrutKg": "3,409",
+        "adetNetKg": "0,137",
+        "koliBoy": "27,4",
+        "koliEn": "18,8",
+        "koliYukseklik": "22,5",
+        "paletSira": "14",
+        "paletYuk": "6",
+        "paletToplam": "84",
+        "rafOmru": "BOŞ"
+    },
+    {
+        "barkod": "8690973377180",
+        "sap": "405500104",
+        "mensei": "Türkiye",
+        "marka": "HUNCA",
+        "kategori": "KOLONYA",
+        "varyant": "Limon",
+        "urunSistemAdi": "HUNCA LIMON KOLONYA PET 400ML",
+        "gramaj": "400 ml",
+        "cinsiyet": "Unisex",
+        "urunSatisAdi": "Hunca Limon Kolonyası 400 ml (kutulu)",
+        "koliIciAdet": "12",
+        "urunBoy": "5,8",
+        "urunEn": "5,8",
+        "urunYukseklik": "20,3",
+        "koliBrutKg": "4,713",
+        "adetNetKg": "0,38",
+        "koliBoy": "25",
+        "koliEn": "20",
+        "koliYukseklik": "23,5",
+        "paletSira": "14",
+        "paletYuk": "6",
+        "paletToplam": "84",
+        "rafOmru": "BOŞ"
+    },
+    {
+        "barkod": "8690973696809",
+        "sap": "405500118",
+        "mensei": "Türkiye",
+        "marka": "HUNCA",
+        "kategori": "KOLONYA",
+        "varyant": "Limon",
+        "urunSistemAdi": "HUNCA LIMON KOLONYA PET 400ML/KUTULU",
+        "gramaj": "400 ml",
+        "cinsiyet": "Unisex",
+        "urunSatisAdi": "Hunca Limon Kolonyası 400 ml (kutulu)",
+        "koliIciAdet": "12",
+        "urunBoy": "6",
+        "urunEn": "6",
+        "urunYukseklik": "20,5",
+        "koliBrutKg": "5,05",
+        "adetNetKg": "0,405",
+        "koliBoy": "26,5",
+        "koliEn": "21",
+        "koliYukseklik": "22",
+        "paletSira": "14",
+        "paletYuk": "6",
+        "paletToplam": "84",
+        "rafOmru": "BOŞ"
+    },
+    {
+        "barkod": "8690973696854",
+        "sap": "405500119",
+        "mensei": "Türkiye",
+        "marka": "HUNCA",
+        "kategori": "KOLONYA",
+        "varyant": "Kiraz",
+        "urunSistemAdi": "HUNCA KIRAZ CICEGI KOLONYASI 400ML /IHR.",
+        "gramaj": "400 ml",
+        "cinsiyet": "Unisex",
+        "urunSatisAdi": "Hunca Kiraz Çiçeği Kolonyası 400 ml (kutulu)",
+        "koliIciAdet": "12",
+        "urunBoy": "5,5",
+        "urunEn": "5,5",
+        "urunYukseklik": "20",
+        "koliBrutKg": "4,81",
+        "adetNetKg": "0,38",
+        "koliBoy": "26",
+        "koliEn": "19",
+        "koliYukseklik": "23,5",
+        "paletSira": "14",
+        "paletYuk": "6",
+        "paletToplam": "84",
+        "rafOmru": "BOŞ"
+    },
+    {
+        "barkod": "8690973696847",
+        "sap": "405500121",
+        "mensei": "Türkiye",
+        "marka": "HUNCA",
+        "kategori": "KOLONYA",
+        "varyant": "Zambak",
+        "urunSistemAdi": "HUNCA B.ZAMBAK KOLONYA PET 400ML/KUTULU",
+        "gramaj": "400 ml",
+        "cinsiyet": "Unisex",
+        "urunSatisAdi": "Hunca Beyaz Zambak Kolonyası 400 ml (kutulu)",
+        "koliIciAdet": "12",
+        "urunBoy": "6",
+        "urunEn": "6",
+        "urunYukseklik": "20,5",
+        "koliBrutKg": "5,05",
+        "adetNetKg": "0,405",
+        "koliBoy": "26,5",
+        "koliEn": "21",
+        "koliYukseklik": "23,5",
+        "paletSira": "14",
+        "paletYuk": "6",
+        "paletToplam": "84",
+        "rafOmru": "BOŞ"
+    },
+    {
+        "barkod": "8690973696816",
+        "sap": "405500122",
+        "mensei": "Türkiye",
+        "marka": "HUNCA",
+        "kategori": "KOLONYA",
+        "varyant": "Baharat",
+        "urunSistemAdi": "HUNCA SPICE KOLONYA PET 400ML/KUTULU",
+        "gramaj": "400 ml",
+        "cinsiyet": "Unisex",
+        "urunSatisAdi": "Hunca Spice Kolonyası 400 ml (kutulu)",
+        "koliIciAdet": "12",
+        "urunBoy": "6",
+        "urunEn": "6",
+        "urunYukseklik": "20,5",
+        "koliBrutKg": "5,05",
+        "adetNetKg": "0,405",
+        "koliBoy": "26,5",
+        "koliEn": "21",
+        "koliYukseklik": "23,5",
+        "paletSira": "14",
+        "paletYuk": "6",
+        "paletToplam": "84",
+        "rafOmru": "BOŞ"
+    },
+    {
+        "barkod": "8690973388537",
+        "sap": "405500123",
+        "mensei": "Türkiye",
+        "marka": "HUNCA",
+        "kategori": "KOLONYA",
+        "varyant": "Mandalina",
+        "urunSistemAdi": "HUNCA MANDALINA KOLONYA PET 400ML/KUTULU",
+        "gramaj": "400 ml",
+        "cinsiyet": "Unisex",
+        "urunSatisAdi": "Hunca Mandalina Kolonyası 400 ml (kutulu)",
+        "koliIciAdet": "12",
+        "urunBoy": "6",
+        "urunEn": "6",
+        "urunYukseklik": "20,5",
+        "koliBrutKg": "5,05",
+        "adetNetKg": "0,405",
+        "koliBoy": "26,5",
+        "koliEn": "21",
+        "koliYukseklik": "23,5",
+        "paletSira": "14",
+        "paletYuk": "6",
+        "paletToplam": "84",
+        "rafOmru": "BOŞ"
+    },
+    {
+        "barkod": "8690973388551",
+        "sap": "405500125",
+        "mensei": "Türkiye",
+        "marka": "HUNCA",
+        "kategori": "KOLONYA",
+        "varyant": "Tütün",
+        "urunSistemAdi": "HUNCA TUTUN KOLONYASI 400ML /IHR.",
+        "gramaj": "400 ml",
+        "cinsiyet": "Unisex",
+        "urunSatisAdi": "Hunca Tütün Kolonyası 400 ml ",
+        "koliIciAdet": "12",
+        "urunBoy": "5,5",
+        "urunEn": "5,5",
+        "urunYukseklik": "20",
+        "koliBrutKg": "4,81",
+        "adetNetKg": "0,38",
+        "koliBoy": "26,5",
+        "koliEn": "20,5",
+        "koliYukseklik": "22,5",
+        "paletSira": "14",
+        "paletYuk": "6",
+        "paletToplam": "84",
+        "rafOmru": "BOŞ"
+    },
+    {
+        "barkod": "8690973670861",
+        "sap": "405500144",
+        "mensei": "Türkiye",
+        "marka": "HUNCA",
+        "kategori": "KOLONYA",
+        "varyant": "Baharat",
+        "urunSistemAdi": "HUNCA SPICE KOLONYA PET 400ML",
+        "gramaj": "400 ml",
+        "cinsiyet": "Unisex",
+        "urunSatisAdi": "Hunca Spice Kolonyası 400 ml ",
+        "koliIciAdet": "12",
+        "urunBoy": "5,8",
+        "urunEn": "5,8",
+        "urunYukseklik": "20,3",
+        "koliBrutKg": "4,713",
+        "adetNetKg": "0,38",
+        "koliBoy": "25",
+        "koliEn": "20",
+        "koliYukseklik": "22,5",
+        "paletSira": "14",
+        "paletYuk": "6",
+        "paletToplam": "84",
+        "rafOmru": "BOŞ"
+    },
+    {
+        "barkod": "8690973670878",
+        "sap": "405500145",
+        "mensei": "Türkiye",
+        "marka": "HUNCA",
+        "kategori": "KOLONYA",
+        "varyant": "Mandalina",
+        "urunSistemAdi": "HUNCA MANDALINA KOLONYA PET 400ML",
+        "gramaj": "400 ml",
+        "cinsiyet": "Unisex",
+        "urunSatisAdi": "Hunca Mandalina Kolonyası 400 ml ",
+        "koliIciAdet": "12",
+        "urunBoy": "5,8",
+        "urunEn": "5,8",
+        "urunYukseklik": "20,3",
+        "koliBrutKg": "4,713",
+        "adetNetKg": "0,38",
+        "koliBoy": "25",
+        "koliEn": "20",
+        "koliYukseklik": "22,5",
+        "paletSira": "14",
+        "paletYuk": "6",
+        "paletToplam": "84",
+        "rafOmru": "BOŞ"
+    },
+    {
+        "barkod": "8690973670960",
+        "sap": "410801539",
+        "mensei": "Türkiye",
+        "marka": "HUNCA",
+        "kategori": "KOLONYA",
+        "varyant": "Zambak",
+        "urunSistemAdi": "HUNCA B.ZAMBAK KOLONYA PET 400ML",
+        "gramaj": "400 ml",
+        "cinsiyet": "Unisex",
+        "urunSatisAdi": "Hunca  Beyaz Zambak Kolonyası 400 ml ",
+        "koliIciAdet": "12",
+        "urunBoy": "5,8",
+        "urunEn": "5,8",
+        "urunYukseklik": "20,3",
+        "koliBrutKg": "4,713",
+        "adetNetKg": "0,38",
+        "koliBoy": "25",
+        "koliEn": "20",
+        "koliYukseklik": "0",
+        "paletSira": "0",
+        "paletYuk": "0",
+        "paletToplam": "0",
+        "rafOmru": "BOŞ"
+    }
+        ];
+
+        // DOM elementleri
+        const searchButton = document.getElementById('searchButton');
+        const clearButton = document.getElementById('clearButton');
+        const calculateButton = document.getElementById('calculateButton');
+        const clearCalcButton = document.getElementById('clearCalcButton');
+        const barkodInput = document.getElementById('barkod');
+        const sapCodeInput = document.getElementById('sapCode');
+        const calcBarkodInput = document.getElementById('calcBarkod');
+        const calcSapCodeInput = document.getElementById('calcSapCode');
+        const productQuantityInput = document.getElementById('productQuantity');
+        const errorMessage = document.getElementById('errorMessage');
+        const noProduct = document.getElementById('noProduct');
+        const calcErrorMessage = document.getElementById('calcErrorMessage');
+        const noCalcProduct = document.getElementById('noCalcProduct');
+        const productDetails = document.getElementById('productDetails');
+        const loadingIndicator = document.getElementById('loadingIndicator');
+        const calcLoadingIndicator = document.getElementById('calcLoadingIndicator');
+        const calculationResults = document.getElementById('calculationResults');
+        const productNameElement = document.getElementById('productName');
+        const calcProductNameElement = document.getElementById('calcProductName');
+
+        // Hesaplama sonuç elementleri
+        const totalBoxesElement = document.getElementById('totalBoxes');
+        const boxesAndExtraElement = document.getElementById('boxesAndExtra');
+        const totalPalletsElement = document.getElementById('totalPallets');
+        const palletsAndExtraElement = document.getElementById('palletsAndExtra');
+        const totalNetWeightElement = document.getElementById('totalNetWeight');
+        const totalGrossWeightElement = document.getElementById('totalGrossWeight');
+
+        // Sayfa yüklendiğinde
+        window.addEventListener('load', () => {
+            noProduct.style.display = 'block';
+            barkodInput.focus();
+        });
+
+        // Enter tuşu ile arama
+        [barkodInput, sapCodeInput, calcBarkodInput, calcSapCodeInput, productQuantityInput].forEach(input => {
+            input.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    if (input === productQuantityInput || input === calcBarkodInput || input === calcSapCodeInput) {
+                        calculateProduct();
+                    } else {
+                        searchProduct();
+                    }
+                }
+            });
+        });
+
+        // Kategori açma/kapama fonksiyonu
+        function toggleCategory(categoryId) {
+            const content = document.getElementById(`${categoryId}Content`);
+            const header = content.previousElementSibling;
+            
+            // Tüm kategorileri kapat
+            document.querySelectorAll('.category-content').forEach(item => {
+                if (item.id !== `${categoryId}Content`) {
+                    item.classList.remove('active');
+                    item.previousElementSibling.classList.remove('active');
+                }
+            });
+            
+            // Tıklanan kategoriyi aç/kapat
+            content.classList.toggle('active');
+            header.classList.toggle('active');
+        }
+
+        // Arama fonksiyonu
+        function searchProduct() {
+            const barkod = barkodInput.value.trim();
+            const sapCode = sapCodeInput.value.trim();
+            
+            // Tüm mesajları gizle
+            hideAllMessages();
+            
+            if (!barkod && !sapCode) {
+                showMessage('noProduct');
+                return;
+            }
+            
+            // Yükleme göstergesini göster
+            loadingIndicator.style.display = 'block';
+            
+            // Ürün arama (simüle edilmiş gecikme)
+            setTimeout(() => {
+                let urun;
+                if (barkod) {
+                    urun = urunler.find(u => u.barkod === barkod);
+                } else {
+                    urun = urunler.find(u => u.sap === sapCode);
+                }
+                
+                loadingIndicator.style.display = 'none';
+                
+                if (urun) {
+                    displayProduct(urun);
+                } else {
+                    showMessage('error');
+                }
+            }, 800);
+        }
+
+        // Hesaplama fonksiyonu
+        function calculateProduct() {
+            const barkod = calcBarkodInput.value.trim();
+            const sapCode = calcSapCodeInput.value.trim();
+            const quantity = parseInt(productQuantityInput.value) || 1;
+            
+            // Tüm mesajları gizle
+            hideAllCalcMessages();
+            calculationResults.style.display = 'none';
+            
+            if (!barkod && !sapCode) {
+                noCalcProduct.style.display = 'block';
+                return;
+            }
+            
+            // Yükleme göstergesini göster
+            calcLoadingIndicator.style.display = 'block';
+            
+            // Ürün arama (simüle edilmiş gecikme)
+            setTimeout(() => {
+                let urun;
+                if (barkod) {
+                    urun = urunler.find(u => u.barkod === barkod);
+                } else {
+                    urun = urunler.find(u => u.sap === sapCode);
+                }
+                
+                calcLoadingIndicator.style.display = 'none';
+                
+                if (urun) {
+                    // Hesaplama sonuçlarını göster
+                    calculateResults(urun, quantity);
+                    // Ürün adını göster
+                    calcProductNameElement.textContent = urun.urunSatisAdi;
+                    calculationResults.style.display = 'block';
+                } else {
+                    calcErrorMessage.style.display = 'block';
+                }
+            }, 800);
+        }
+
+        // Hesaplama sonuçları
+        function calculateResults(urun, quantity) {
+            const koliIciAdet = parseInt(urun.koliIciAdet);
+            const paletToplam = parseInt(urun.paletToplam);
+            const adetNetKg = parseFloat(urun.adetNetKg);
+            const koliBrutKg = parseFloat(urun.koliBrutKg);
+            
+            // Koli hesaplamaları
+            const totalBoxes = quantity / koliIciAdet;
+            const tamKoli = Math.floor(totalBoxes);
+            const ekstraAdet = quantity % koliIciAdet;
+            
+            // Palet hesaplamaları
+            const totalPallets = totalBoxes / paletToplam;
+            const tamPalet = Math.floor(totalPallets);
+            const ekstraKoli = Math.floor(totalBoxes % paletToplam);
+            
+            // Ağırlık hesaplamaları
+            const totalNetWeight = quantity * adetNetKg;
+            const totalGrossWeight = totalBoxes * koliBrutKg;
+            
+            // Sonuçları göster
+            totalBoxesElement.textContent = totalBoxes.toFixed(2);
+            boxesAndExtraElement.textContent = `${tamKoli} koli + ${ekstraAdet} adet`;
+            totalPalletsElement.textContent = totalPallets.toFixed(2);
+            palletsAndExtraElement.textContent = `${tamPalet} palet + ${ekstraKoli} koli`;
+            totalNetWeightElement.textContent = `${totalNetWeight.toFixed(2)} KG`;
+            totalGrossWeightElement.textContent = `${totalGrossWeight.toFixed(2)} KG`;
+            
+            // Hesaplama sonuçlarını göster
+            calculationResults.style.display = 'block';
+            calculationResults.scrollIntoView({ 
+                behavior: 'smooth', 
+                block: 'start' 
+            });
+        }
+
+        // Ürün detaylarını göster
+        function displayProduct(urun) {
+            // Tüm alanları doldur
+            Object.keys(urun).forEach(key => {
+                const element = document.getElementById(key === 'barkod' ? 'barkodValue' : 
+                                                    key === 'sap' ? 'sapValue' : key);
+                if (element) {
+                    element.textContent = urun[key];
+                }
+            });
+            
+            // Ürün adını göster
+            productNameElement.textContent = urun.urunSatisAdi;
+            
+            // Tüm kategorileri kapat
+            document.querySelectorAll('.category-content').forEach(item => {
+                item.classList.remove('active');
+            });
+            document.querySelectorAll('.category-header').forEach(item => {
+                item.classList.remove('active');
+            });
+            
+            showMessage('product');
+        }
+
+        // Mesajları göster/gizle
+        function hideAllMessages() {
+            errorMessage.style.display = 'none';
+            noProduct.style.display = 'none';
+            productDetails.style.display = 'none';
+        }
+        
+        function hideAllCalcMessages() {
+            calcErrorMessage.style.display = 'none';
+            noCalcProduct.style.display = 'none';
+        }
+
+        function showMessage(type) {
+            switch(type) {
+                case 'error':
+                    errorMessage.style.display = 'block';
+                    break;
+                case 'noProduct':
+                    noProduct.style.display = 'block';
+                    break;
+                case 'product':
+                    productDetails.style.display = 'block';
+                    // Smooth scroll to product details
+                    productDetails.scrollIntoView({ 
+                        behavior: 'smooth', 
+                        block: 'start' 
+                    });
+                    break;
+            }
+        }
+
+        // Temizleme fonksiyonu
+        function clearAll() {
+            barkodInput.value = '';
+            sapCodeInput.value = '';
+            hideAllMessages();
+            
+            // Focus to first input
+            barkodInput.focus();
+        }
+        
+        function clearCalc() {
+            calcBarkodInput.value = '';
+            calcSapCodeInput.value = '';
+            productQuantityInput.value = '1';
+            hideAllCalcMessages();
+            calculationResults.style.display = 'none';
+            
+            // Focus to first input
+            calcBarkodInput.focus();
+        }
+
+        // Event listener'lar
+        searchButton.addEventListener('click', searchProduct);
+        clearButton.addEventListener('click', clearAll);
+        calculateButton.addEventListener('click', calculateProduct);
+        clearCalcButton.addEventListener('click', clearCalc);
+    </script>
+</body>
+</html>
